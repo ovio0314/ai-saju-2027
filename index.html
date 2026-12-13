@@ -131,7 +131,9 @@
     <label class="chk" id="leapWrap" style="display:none; margin-top:6px"><input type="checkbox" id="leap"> 윤달이에요</label>
     <div class="lab">태어난 시 (몰라도 돼요)</div>
     <div class="row"><select id="h" aria-label="시"></select><select id="mi" aria-label="분"></select></div>
-    <div class="row"><select id="sex" aria-label="성별"><option value="">성별 선택 안 함</option><option value="여">여자</option><option value="남">남자</option></select><select id="city" aria-label="태어난 곳"></select></div>
+    <div class="row"><select id="sex" aria-label="성별"><option value="">성별 선택 안 함</option><option value="여">여자</option><option value="남">남자</option></select></div>
+    <div class="lab">태어난 곳 (태어난 시 보정에 써요)</div>
+    <div class="row"><select id="prov" aria-label="시 · 도"></select><select id="city" aria-label="시 · 군"></select></div>
     <button class="go" id="go" type="button">내 사주 보기</button>
     <div class="tags"><span class="tag">3편 삼재</span><span class="tag">4편 생년 점수</span><span class="tag">5~7편 띠 달력</span><span class="tag">8편 빨간 글자</span></div>
   </section>
@@ -212,7 +214,7 @@
     <p>· 재미와 자기 이해용으로 봐 주세요. 큰 결정은 상황을 보고 하세요.</p>
     <p>· 풀이 문장은 AI 역술가(Claude)가 전통 규칙마다 미리 써 둔 문장을 내 사주에 맞게 골라 보여 줘요.</p>
     <p>· 열람 확인(구독 · 후원)은 자율이에요. 이 기기에는 '열림 표시'만 남고 생년월일은 남지 않아요.</p>
-    <p>· 서울 기준 시간 보정(약 -32분) · 1987/88 서머타임 반영 · 만세력 <a href="LICENSE-lunar-javascript.txt">lunar-javascript</a>(MIT)</p>
+    <p>· 태어난 곳 경도로 시간 보정(서울 약 -32분 · 부산 약 -24분) · 1987/88 서머타임 반영 · 만세력 <a href="LICENSE-lunar-javascript.txt">lunar-javascript</a>(MIT)</p>
   </footer>
 </main>
 <script src="lunar.js"></script>
@@ -232,7 +234,14 @@
   var ds = []; for (var d = 1; d <= 31; d++) ds.push([String(d), d + "일"]); opts($("d"), ds, "1");
   var hs = [["", "시 모름"]]; for (var h = 0; h <= 23; h++) hs.push([String(h), (h < 12 ? "오전 " : "오후 ") + (h % 12 === 0 ? 12 : h % 12) + "시"]); opts($("h"), hs, "");
   var mis = []; for (var mi = 0; mi < 60; mi += 5) mis.push([String(mi), mi + "분"]); opts($("mi"), mis, "0");
-  opts($("city"), Object.keys(Saju.CITIES).map(function (c) { return [c, c === "해외_모름" ? "해외 · 모름" : c + "에서 태어남"]; }), "서울");
+  opts($("prov"), Saju.REGIONS.map(function (r) { return [r[0], r[0]]; }), "서울");
+  function fillCity() {
+    var r = Saju.REGIONS.filter(function (x) { return x[0] === $("prov").value; })[0];
+    opts($("city"), r[1].map(function (c) { return [r[0] + " " + c[0], c[0]]; }), r[0] + " " + r[1][0][0]);
+    $("city").style.display = r[1].length > 1 ? "" : "none";
+  }
+  $("prov").addEventListener("change", fillCity);
+  fillCity();
   $("cal").addEventListener("click", function (e) {
     if (e.target.tagName !== "BUTTON") return;
     [].forEach.call(this.children, function (b) { b.classList.toggle("on", b === e.target); });
