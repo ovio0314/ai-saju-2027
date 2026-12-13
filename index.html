@@ -145,8 +145,8 @@
     <div class="lab">태어난 시 (몰라도 돼요)</div>
     <div class="row"><select id="h" aria-label="시"></select><select id="mi" aria-label="분"></select></div>
     <div class="row"><select id="sex" aria-label="성별"><option value="">성별 선택 안 함</option><option value="여">여자</option><option value="남">남자</option></select></div>
-    <div class="lab">태어난 곳 (태어난 시 보정에 써요)</div>
-    <div class="row"><select id="prov" aria-label="시 · 도"></select><select id="city" aria-label="시 · 군"></select></div>
+    <div class="lab">태어난 곳 — 시·도 고르고 시·군·구 고르기</div>
+    <div class="row"><select id="prov" aria-label="시 · 도"></select><select id="city" aria-label="시 · 군 · 구"></select></div>
     <button class="go" id="go" type="button">내 사주 보기</button>
     <div class="tags"><span class="tag">3편 삼재</span><span class="tag">4편 생년 점수</span><span class="tag">5~7편 띠 달력</span><span class="tag">8편 빨간 글자</span></div>
   </section>
@@ -254,7 +254,6 @@
   function fillCity() {
     var r = Saju.REGIONS.filter(function (x) { return x[0] === $("prov").value; })[0];
     opts($("city"), r[1].map(function (c) { return [r[0] + " " + c[0], c[0]]; }), r[0] + " " + r[1][0][0]);
-    $("city").style.display = r[1].length > 1 ? "" : "none";
   }
   $("prov").addEventListener("change", fillCity);
   fillCity();
