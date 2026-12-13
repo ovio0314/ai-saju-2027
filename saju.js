@@ -69,22 +69,76 @@
     var animal = ANIMAL[ec.getYearZhi()];
     var y27 = Y2027[me];
     var extra = inp.sex === "여" ? y27.f : inp.sex === "남" ? y27.m : (y27.f || y27.m);
+    var pillars = cols.map(function (c, i) { return { pos: ["년", "월", "일", "시"][i], g: c[1], z: c[2] }; });
+    var dayun = [];
+    if (inp.sex === "남" || inp.sex === "여") {
+      ec.getYun(inp.sex === "남" ? 1 : 0).getDaYun().slice(1, 10).forEach(function (dy) { dayun.push({ age: dy.getStartAge(), year: dy.getStartYear(), gz: dy.getGanZhi() }); });
+    }
     return {
+      pillars: pillars, dayun: dayun, sex: inp.sex || "", hasTime: hasTime,
       notes: notes, cols: cols, count: count, me: me, meChar: ec.getDayGan(), fire: fire,
       fireText: FIRE[Math.min(fire, 3)],
       y2027: { title: y27.title, body: y27.body, extra: extra || "" },
       animal: animal, months: animalMonths(animal),
+      fire6: cols.slice(0, 3).reduce(function (t, c) { return t + (EL[c[1]] === "불") + (EL[c[2]] === "불"); }, 0),
+      year: (function () { var r = yearScore(ec.getYearGan() + ec.getYearZhi()); var t = table30(), sorted = t.map(function (x) { return x.score; });
+        r.better = sorted.filter(function (v) { return v > r.score; }).length; r.of = t.length; return r; })(),
+      samjae: samjae(ec.getYearZhi()),
       corrected: hasTime ? p : null,
     };
   }
 
   function animalMonths(a) {
     var sc = (root.BY2027 || {})[a] || [], M = root.MONTHS2027 || [];
-    var bad = [], good = [];
-    sc.forEach(function (s, i) { if (s <= -3) bad.push(M[i]); if (s >= 2) good.push(M[i]); });
-    return { bad: bad, good: good };
+    var bad = [], good = [], all = [];
+    sc.forEach(function (c, i) {
+      var m = { label: M[i].label, range: M[i].range, gz: M[i].gz, score: c.s, rel: c.r, grade: c.g };
+      all.push(m); if (c.s <= -3) bad.push(m); if (c.s >= 2) good.push(m);
+    });
+    return { bad: bad, good: good, all: all };
   }
 
-  var api = { chart: chart, EL: EL, STEM_KO: STEM_KO, BR_KO: BR_KO, CITIES: CITIES, ANIMAL: ANIMAL };
+  // ── 4편 생년 점수 (unse2027/tools/table.py와 같은 규칙) · 3편 삼재 ──
+  var pairIn = function (a, b, list) { return list.some(function (p) { return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); }); };
+  var STEM_CLASH = ["甲庚", "乙辛", "丙壬", "丁癸"], STEM_UNION = ["甲己", "乙庚", "丙辛", "丁壬", "戊癸"];
+  var CHUNG = ["子午", "丑未", "寅申", "卯酉", "辰戌", "巳亥"], HYUNG = ["丑戌", "戌未", "未丑", "寅巳", "巳申", "寅申", "子卯"];
+  var PA = ["子酉", "丑辰", "寅亥", "卯午", "巳申", "戌未"], WONJIN = ["子未", "丑午", "寅酉", "卯申", "辰亥", "巳戌"];
+  var HAE = ["子未", "丑午", "寅巳", "卯辰", "申亥", "酉戌"], YUKHAP = ["子丑", "寅亥", "卯戌", "辰酉", "巳申", "午未"];
+  var SAMHAP = ["申子辰", "亥卯未", "寅午戌", "巳酉丑"];
+  var SAMJAE = { 申子辰: "寅卯辰", 亥卯未: "巳午未", 寅午戌: "申酉戌", 巳酉丑: "亥子丑" };
+  var W = { 충: -3, 천간충: -2, 형: -2, 파: -1, 원진: -1, 해: -1, 본명년: -1, 날삼재: -1, 삼재: -1, 육합: 2, 천간합: 2, 삼합: 1 };
+  var TS = "丁", TB = "未";
+  function yearScore(gz) {
+    var s = gz[0], b = gz[1], rel = [];
+    if (pairIn(s, TS, STEM_CLASH)) rel.push("천간충");
+    if (pairIn(s, TS, STEM_UNION)) rel.push("천간합");
+    if (b === TB) rel.push("본명년"); else if (pairIn(b, TB, CHUNG)) rel.push("충");
+    if (b !== TB && pairIn(b, TB, HYUNG)) rel.push("형");
+    if (pairIn(b, TB, PA)) rel.push("파");
+    if (pairIn(b, TB, WONJIN)) rel.push("원진");
+    if (pairIn(b, TB, HAE)) rel.push("해");
+    if (pairIn(b, TB, YUKHAP)) rel.push("육합");
+    var grp = SAMHAP.filter(function (g) { return g.indexOf(b) >= 0; })[0];
+    if (grp.indexOf(TB) >= 0 && b !== TB) rel.push("삼합");
+    if (SAMJAE[grp].indexOf(TB) >= 0) rel.push(SAMJAE[grp][2] === TB ? "날삼재" : "삼재");
+    return { gz: gz, rel: rel, score: rel.reduce(function (t, r) { return t + (W[r] || 0); }, 0) };
+  }
+  var yearGz = function (y) { return Solar.fromYmdHms(y, 6, 1, 12, 0, 0).getLunar().getYearInGanZhiExact(); };
+  var TABLE30 = null;
+  function table30() {
+    if (TABLE30) return TABLE30;
+    TABLE30 = [];
+    for (var y = 1980; y <= 2009; y++) { var r = yearScore(yearGz(y)); r.year = y; r.animal = ANIMAL[r.gz[1]]; TABLE30.push(r); }
+    return TABLE30;
+  }
+  // 삼재: 내 띠 그룹이 삼재를 맞는 3년 (들 · 눌 · 날)
+  function samjae(branch) {
+    var grp = SAMHAP.filter(function (g) { return g.indexOf(branch) >= 0; })[0], sj = SAMJAE[grp];
+    var cycle = [];
+    for (var y = 2019; y <= 2045; y++) { var b = yearGz(y)[1], k = sj.indexOf(b); if (k >= 0) cycle.push({ year: y, kind: ["들삼재", "눌삼재", "날삼재"][k] }); }
+    return { group: grp.split("").map(function (c) { return ANIMAL[c]; }), years: cycle, in2027: sj.indexOf(TB) >= 0 ? ["들삼재", "눌삼재", "날삼재"][sj.indexOf(TB)] : null };
+  }
+
+  var api = { chart: chart, table30: table30, yearScore: yearScore, EL: EL, STEM_KO: STEM_KO, BR_KO: BR_KO, CITIES: CITIES, ANIMAL: ANIMAL };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Saju = api;
 })(typeof window !== "undefined" ? window : globalThis);
