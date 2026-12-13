@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 역술가 · 정식판 사주 리포트</title>
+<meta name="description" content="일주 심층 성격 · 나에게 필요한 기운과 행운 색/숫자 · 평생 10년 흐름 · 2027년 12달 표 · 사주에 뜬 별 · 건강 · 잘 맞는 띠까지. 계산은 내 휴대폰 안에서만 해요.">
+<meta name="theme-color" content="#f7f3ee">
+<meta property="og:title" content="AI 역술가 · 정식판 사주 리포트">
+<meta property="og:description" content="일주 심층 · 평생 10년 흐름 · 2027 12달 · 행운 색/숫자. 생년월일은 저장하지 않아요.">
+<meta property="og:type" content="website">
+<style>
+  :root { --bg:#f7f3ee; --card:#fff; --line:#ebe3d8; --text:#1f1a16; --sub:#6a5f55; --red:#d6313d; --gold:#7f5a12; --green:#1f8a4c; --orange:#b4441b; --navy:#23324d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size:16px; line-height:1.6; -webkit-text-size-adjust:100%; word-break:keep-all; }
+  main { max-width:520px; margin:0 auto; padding:14px 14px 48px; }
+  a { color:var(--navy); }
+  .brand { font-size:13px; font-weight:800; color:var(--gold); }
+  h1 { font-size:26px; line-height:1.3; margin:2px 0 4px; letter-spacing:-.5px; }
+  h1 em { color:var(--gold); font-style:normal; }
+  .pro { font-size:13px; font-weight:800; color:#fff; background:linear-gradient(90deg,#9a6b12,#c99a2e); border-radius:6px; padding:2px 8px; vertical-align:4px; }
+  .sub { color:var(--sub); font-size:15px; margin:0; }
+  .safe { font-size:14px; color:var(--green); font-weight:700; margin:6px 0 10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:8px 0; }
+  .card h2 { font-size:20px; margin:0 0 8px; }
+  .gold { border:2px solid #d8b56a; background:#fffcf5; }
+  .incl { list-style:none; padding:0; margin:6px 0 0; }
+  .incl li { padding:7px 0; border-top:1px solid var(--line); font-size:15px; }
+  .incl li b { display:inline-block; min-width:26px; }
+  .price { display:flex; align-items:baseline; gap:8px; margin:10px 0 4px; }
+  .price b { font-size:26px; } .price s { color:var(--sub); font-size:15px; } .price small { font-size:13px; color:var(--sub); }
+  .btn { display:block; width:100%; text-align:center; text-decoration:none; font:inherit; font-size:17px; font-weight:900; border-radius:12px; min-height:52px; padding:13px; margin-top:8px; cursor:pointer; border:0; }
+  .b-gold { background:linear-gradient(90deg,#9a6b12,#c99a2e); color:#fff; } .b-line { background:#fff; color:var(--text); border:1.5px solid #cfc4b8; }
+  .b-red { background:var(--red); color:#fff; } .btn[disabled] { background:#d9d2c8; color:#6a5f55; }
+  .code { display:flex; gap:8px; margin-top:8px; }
+  .code input { flex:1; min-width:0; font:inherit; font-size:18px; letter-spacing:1px; text-transform:uppercase; border:1.5px solid #cfc4b8; border-radius:10px; padding:10px; }
+  .code button { flex:0 0 84px; font:inherit; font-weight:900; border:0; border-radius:10px; background:var(--navy); color:#fff; }
+  .msg { font-size:14px; margin:6px 0 0; min-height:1.4em; } .msg.err { color:var(--red); } .msg.ok { color:var(--green); font-weight:800; }
+  .fine { font-size:13px; color:var(--sub); line-height:1.55; margin:8px 0 0; }
+  /* 입력 */
+  .row { display:flex; gap:8px; margin-top:8px; }
+  .lab { font-size:14px; font-weight:800; color:var(--sub); margin:12px 0 0; }
+  select { flex:1; min-width:0; font:inherit; font-size:16px; background:#fbf9f6; color:var(--text); border:1px solid #d9cfc2; border-radius:10px; padding:10px 8px; }
+  .seg { display:flex; background:#f1ebe2; border-radius:10px; padding:3px; }
+  .seg button { flex:1; font:inherit; font-size:15px; font-weight:800; background:none; border:0; border-radius:8px; padding:8px 0; color:var(--sub); }
+  .seg button.on { background:#fff; color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .chk { display:flex; align-items:center; gap:4px; font-size:14px; color:var(--sub); }
+  /* 리포트 */
+  #report { display:none; }
+  .rhead { text-align:center; padding:18px 12px; }
+  .rhead .px { display:flex; justify-content:center; gap:6px; margin:10px 0 4px; }
+  .rhead .px span { width:52px; border-radius:10px; padding:6px 0; font-size:22px; font-weight:900; line-height:1.2; }
+  .rhead .px small { display:block; font-size:13px; font-weight:700; }
+  .toc2 { background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin:8px 0; }
+  .toc2 b { display:block; margin-bottom:4px; } .toc2 a { display:block; padding:6px 0; border-top:1px solid var(--line); text-decoration:none; color:var(--text); font-size:15px; }
+  .rp { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:8px 0; scroll-margin-top:10px; }
+  .rp h2 { font-size:20px; line-height:1.35; margin:0 0 10px; }
+  .rp h3 { font-size:16px; margin:16px 0 4px; padding-top:12px; border-top:1px solid var(--line); }
+  .rp h4 { font-size:15px; margin:0 0 4px; }
+  .rp .p { margin:6px 0; line-height:1.75; font-size:16px; }
+  .rp ul { margin:0; padding-left:18px; } .rp li { margin:3px 0; font-size:15px; }
+  .hero { display:flex; gap:12px; align-items:center; background:#fbf6ec; border-radius:12px; padding:12px; margin-bottom:8px; }
+  .hero .hz { font-size:30px; font-weight:900; color:var(--gold); letter-spacing:2px; }
+  .hero b { display:block; font-size:18px; line-height:1.4; } .hero small { color:var(--sub); font-size:14px; }
+  .two { display:grid; grid-template-columns:1fr; gap:8px; margin-top:12px; } .two > div { background:#faf7f2; border-radius:10px; padding:10px; }
+  .tip { background:#eef6f0; border-radius:10px; padding:10px 12px; font-weight:700; margin:12px 0 0; }
+  .basis { font-size:13px; color:var(--gold); background:#fbf6ec; border-radius:8px; padding:6px 9px; margin:12px 0 0; line-height:1.5; }
+  .note { font-size:14px; color:var(--sub); margin:10px 0 0; }
+  .eb { display:grid; grid-template-columns:52px 1fr 40px; align-items:center; gap:8px; min-height:34px; position:relative; }
+  .eb em { position:absolute; right:44px; top:-2px; font-size:13px; font-style:normal; font-weight:800; color:var(--green); }
+  .eb b { font-size:15px; text-align:right; }
+  .en { display:inline-block; text-align:center; font-size:14px; font-weight:800; border-radius:8px; padding:3px 0; min-width:48px; }
+  .e-木 { background:#e1f3e7; color:#1f7a40; } .e-火 { background:#fde2e4; color:#c1222f; } .e-土 { background:#fbf0cf; color:#7a5a06; } .e-金 { background:#ece9e3; color:#4a433c; } .e-水 { background:#e3e6ee; color:#262a35; }
+  .bar { display:block; height:10px; background:#efe9e1; border-radius:99px; overflow:hidden; } .bar i { display:block; height:100%; border-radius:99px; }
+  .b-木 { background:#3aa35f; } .b-火 { background:#e0434f; } .b-土 { background:#d1a326; } .b-金 { background:#9b9288; } .b-水 { background:#3b4a6b; }
+  .yong { display:flex; gap:10px; align-items:center; background:#fffaf0; border:1.5px solid #e6cf9c; border-radius:12px; padding:12px; margin:12px 0 4px; }
+  .yong b { display:block; font-size:17px; } .yong small { color:var(--sub); font-size:14px; line-height:1.5; display:block; }
+  .kv { width:100%; border-collapse:collapse; font-size:15px; } .kv th { width:60px; text-align:left; color:var(--sub); font-weight:800; padding:7px 0; vertical-align:top; } .kv td { padding:7px 0; border-bottom:1px solid var(--line); }
+  .star { display:flex; gap:10px; padding:10px 0; border-top:1px solid var(--line); } .star:first-of-type { border-top:0; }
+  .star > span { font-size:22px; flex:0 0 auto; } .star b { font-size:16px; } .star p { margin:2px 0 0; font-size:15px; line-height:1.65; }
+  .dys { margin:8px 0; } .dy { display:grid; grid-template-columns:92px 44px 1fr; align-items:center; gap:8px; padding:6px 4px; border-radius:8px; position:relative; }
+  .dy.now { background:#fff4e0; } .dy em { position:absolute; right:6px; top:2px; font-size:12px; font-style:normal; font-weight:900; color:var(--gold); }
+  .dy-y { font-size:14px; font-weight:800; line-height:1.2; } .dy-y small { display:block; font-size:13px; color:var(--sub); font-weight:600; }
+  .dy-g { font-size:16px; font-weight:900; color:var(--gold); }
+  .bar .hi { background:#2f9a5a; } .bar .mid { background:#c9a14a; } .bar .lo { background:#c76b4a; }
+  .mt { width:100%; border-collapse:collapse; font-size:15px; margin:6px 0; }
+  .mt th { font-size:15px; padding:6px 0; border-bottom:2px solid var(--line); } .mt td { text-align:center; padding:6px 0 0; } .mt td:first-child { text-align:left; }
+  .mt td small { display:block; font-size:13px; color:var(--sub); } .mt tr.ln td { text-align:left; font-size:14px; color:var(--sub); padding:0 0 8px; border-bottom:1px solid var(--line); }
+  .mt tr.best td:first-child b { color:var(--green); } .mt tr.best td:first-child b:after { content:" ★"; }
+  .up { color:var(--green); font-style:normal; font-weight:900; } .dn { color:var(--orange); font-style:normal; font-weight:900; } .eq { color:#b5aba0; font-style:normal; }
+  .acts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .sample-tag { text-align:center; font-size:14px; font-weight:800; color:#fff; background:var(--navy); border-radius:10px; padding:8px; margin:8px 0; }
+  @media print { .noprint { display:none !important; } body { background:#fff; } .rp, .toc2 { break-inside:avoid-page; border-color:#ddd; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">AI 역술가 · 2027 운세</div>
+  <h1>내 사주 <em>정식판</em> 리포트 <span class="pro">정식판</span></h1>
+  <p class="sub">무료 계산기보다 훨씬 깊게, 내 사주 여덟 글자 전부로 풀었어요.</p>
+  <div class="safe">🔒 계산은 이 휴대폰 안에서만 해요. 생년월일은 저장 · 전송하지 않아요.</div>
+
+  <section class="card gold noprint" id="buy">
+    <h2>💎 정식판에 들어 있는 것</h2>
+    <ul class="incl">
+      <li><b>🪞</b> <b>일주 심층 성격</b> — 겉모습 · 속마음 · 그때 그랬던 이유 · 연애 · 일 · 돈 습관</li>
+      <li><b>⚖️</b> <b>나에게 필요한 기운</b> — 행운 색 · 숫자 · 방향 · 음식 · 장소</li>
+      <li><b>✨</b> <b>사주에 뜬 별</b> — 귀인 · 문창 · 도화 · 역마 · 화개 등</li>
+      <li><b>📈</b> <b>평생 10년 흐름 그래프</b> — 지금 10년 · 가장 힘이 실리는 10년 · 다음 10년</li>
+      <li><b>🗓️</b> <b>2027년 12달 표</b> — 달마다 돈 · 일 · 연애 · 건강 ▲▼ + 한 줄</li>
+      <li><b>🧭</b> <b>맞는 일 · 돈 도는 시기 · 잘 맞는 띠</b></li>
+      <li><b>🌿</b> <b>몸 챙길 곳</b> — 넘치고 모자란 기운으로</li>
+      <li><b>💰</b> 금전 · 연애 · 이직 · 결혼 · 자녀운 전체</li>
+    </ul>
+    <div class="price"><b>990원</b><small>1회 결제 · 자동 결제 없음 · 코드 하나로 이 기기에서 계속</small></div>
+    <a class="btn b-line" href="#" id="sampleBtn">👀 예시 리포트 먼저 보기 (무료)</a>
+    <a class="btn b-gold" id="buyBtn" href="#" target="_blank" rel="noopener">💎 990원으로 열람 코드 받기</a>
+    <div class="lab">이미 코드를 받았어요</div>
+    <div class="code"><input id="code" placeholder="SAJU-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false"><button id="codeGo" type="button">열기</button></div>
+    <p class="msg" id="codeMsg"></p>
+    <p class="fine">· 결제 후 받은 '바로 열기' 링크를 누르거나 열람 코드를 넣으면 정식판이 열려요. 이 기기에는 '코드'만 남고 생년월일은 남지 않아요.<br>
+      · 디지털 콘텐츠 특성상 코드를 받은 뒤에는 청약철회(환불)가 제한돼요. 구매 전에 위 예시 리포트로 내용을 꼭 확인해 주세요.<br>
+      · 사주 풀이는 재미와 자기 이해를 위한 참고용이에요. 문장은 AI 역술가(Claude)가 전통 규칙마다 미리 써 둔 것을 내 사주에 맞게 골라 보여 줘요.</p>
+  </section>
+
+  <section class="card noprint" id="form" style="display:none">
+    <h2>✍️ 내 정보 넣기</h2>
+    <div class="seg" id="cal"><button type="button" data-v="solar" class="on">양력</button><button type="button" data-v="lunar">음력</button></div>
+    <div class="row"><select id="y" aria-label="태어난 해"></select><select id="m" aria-label="월"></select><select id="d" aria-label="일"></select></div>
+    <label class="chk" id="leapWrap" style="display:none; margin-top:6px"><input type="checkbox" id="leap"> 윤달이에요</label>
+    <div class="lab">태어난 시 (모르면 '시 모름' — 자녀 자리 풀이만 빠져요)</div>
+    <div class="row"><select id="h" aria-label="시"></select><select id="mi" aria-label="분"></select></div>
+    <div class="lab">성별 (10년 흐름 계산에 꼭 필요해요)</div>
+    <div class="seg" id="sexSeg"><button type="button" data-v="여">여자</button><button type="button" data-v="남">남자</button></div>
+    <div class="lab">태어난 곳 (태어난 시 보정)</div>
+    <div class="row"><select id="prov" aria-label="시 · 도"></select><select id="city" aria-label="시 · 군"></select></div>
+    <button class="btn b-red" id="go" type="button">📜 내 정식판 리포트 만들기</button>
+  </section>
+
+  <div id="report">
+    <div class="sample-tag" id="sampleTag" style="display:none">👀 예시 리포트 · 가상 인물(1994년생 여자) — 내 리포트는 코드를 넣으면 만들어져요</div>
+    <section class="card rhead" id="rhead"></section>
+    <div id="rbody"></div>
+    <section class="card noprint">
+      <div class="acts"><button class="btn b-line" id="printBtn" type="button">🖨️ PDF로 저장</button><button class="btn b-line" id="shareBtn" type="button">🔗 친구에게 보내기</button></div>
+      <p class="fine">공유하면 사이트 주소만 전해져요. 내 생년월일 · 결과는 공유되지 않아요.</p>
+      <a class="btn b-line" href="./">← 무료 계산기로 돌아가기</a>
+    </section>
+  </div>
+  <p class="fine" id="privacy"><b>개인정보 안내</b> · 생년월일 · 성별 · 태어난 곳은 이 휴대폰 브라우저 안에서만 계산하고 어디에도 보내거나 저장하지 않아요. 이 기기에는 '열림 표시'와 열람 코드만 남아요(브라우저 저장소). 분석 도구 · 광고 · 쿠키를 쓰지 않아요. 사이트를 올려 둔 GitHub는 보안을 위해 접속 IP를 기록할 수 있어요. 결제 정보는 결제한 플랫폼의 방침을 따라요.</p>
+</main>
+<script src="lunar.js"></script>
+<script src="data.js"></script>
+<script src="saju.js"></script>
+<script src="reading.js"></script>
+<script>
+(function () {
+  var BUY_URL = ""; // 구매 페이지 주소(결제 플랫폼 상품 링크). 비어 있으면 '준비 중'
+  var SITE_URL = "https://ovio0314.github.io/ai-saju-2027/";
+  var $ = function (id) { return document.getElementById(id); };
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del: function (k) { try { localStorage.removeItem(k); } catch (e) {} } };
+  var ELC = { 木: "e-木", 火: "e-火", 土: "e-土", 金: "e-金", 水: "e-水" };
+  var EL5 = { 甲: "木", 乙: "木", 丙: "火", 丁: "火", 戊: "土", 己: "土", 庚: "金", 辛: "金", 壬: "水", 癸: "水", 子: "水", 丑: "土", 寅: "木", 卯: "木", 辰: "土", 巳: "火", 午: "火", 未: "土", 申: "金", 酉: "金", 戌: "土", 亥: "水" };
+
+  if (BUY_URL) $("buyBtn").href = BUY_URL; else { $("buyBtn").removeAttribute("href"); $("buyBtn").textContent = "💎 구매 링크 준비 중 (곧 열려요)"; $("buyBtn").style.opacity = ".6"; }
+
+  // ── 입력 폼 ──
+  function opts(el, list, sel) { el.innerHTML = list.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === sel ? " selected" : "") + ">" + o[1] + "</option>"; }).join(""); }
+  var ys = []; for (var y = 2015; y >= 1930; y--) ys.push([String(y), y + "년"]); opts($("y"), ys, "1990");
+  var ms = []; for (var m = 1; m <= 12; m++) ms.push([String(m), m + "월"]); opts($("m"), ms, "1");
+  var ds = []; for (var d = 1; d <= 31; d++) ds.push([String(d), d + "일"]); opts($("d"), ds, "1");
+  var hs = [["", "시 모름"]]; for (var h = 0; h <= 23; h++) hs.push([String(h), (h < 12 ? "오전 " : "오후 ") + (h % 12 === 0 ? 12 : h % 12) + "시"]); opts($("h"), hs, "");
+  var mis = []; for (var mi = 0; mi < 60; mi += 5) mis.push([String(mi), mi + "분"]); opts($("mi"), mis, "0");
+  opts($("prov"), Saju.REGIONS.map(function (r) { return [r[0], r[0]]; }), "서울");
+  function fillCity(sel) {
+    var r = Saju.REGIONS.filter(function (x) { return x[0] === $("prov").value; })[0];
+    opts($("city"), r[1].map(function (c) { return [r[0] + " " + c[0], c[0]]; }), sel || r[0] + " " + r[1][0][0]);
+    $("city").style.display = r[1].length > 1 ? "" : "none";
+  }
+  $("prov").addEventListener("change", function () { fillCity(); });
+  fillCity();
+  function seg(id, cb) { $(id).addEventListener("click", function (e) { if (e.target.tagName !== "BUTTON") return; [].forEach.call(this.children, function (b) { b.classList.toggle("on", b === e.target); }); if (cb) cb(e.target.dataset.v); }); }
+  seg("cal", function (v) { $("leapWrap").style.display = v === "lunar" ? "flex" : "none"; });
+  seg("sexSeg");
+  var segVal = function (id) { var b = $(id).querySelector(".on"); return b ? b.dataset.v : ""; };
+  function setSeg(id, v) { [].forEach.call($(id).children, function (b) { b.classList.toggle("on", b.dataset.v === v); }); }
+
+  // 무료 계산기에서 넘어온 입력(같은 탭 · 한 번 읽고 바로 지움)
+  try {
+    var hand = sessionStorage.getItem("saju_in");
+    if (hand) {
+      sessionStorage.removeItem("saju_in");
+      var I = JSON.parse(hand);
+      setSeg("cal", I.cal); $("leapWrap").style.display = I.cal === "lunar" ? "flex" : "none"; $("leap").checked = !!I.leap;
+      $("y").value = I.y; $("m").value = I.m; $("d").value = I.d; $("h").value = I.h; $("mi").value = I.mi;
+      if (I.sex) setSeg("sexSeg", I.sex);
+      if (I.city) { $("prov").value = I.city.split(" ")[0]; fillCity(I.city); }
+    }
+  } catch (e) {}
+
+  // ── 암호 풀기 ──
+  var b64 = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
+  var norm = function (c) { return String(c).toUpperCase().replace(/[^A-Z0-9]/g, ""); };
+  var ENC = null;
+  function loadEnc() { return ENC ? Promise.resolve(ENC) : fetch("premium.enc.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) { ENC = j; return j; }); }
+  function unlock(code) {
+    var S = crypto.subtle, te = new TextEncoder();
+    return loadEnc().then(function (E) {
+      return S.importKey("raw", te.encode(norm(code)), "PBKDF2", false, ["deriveKey"]).then(function (base) {
+        var tries = E.w.map(function (w) {
+          return S.deriveKey({ name: "PBKDF2", salt: b64(w.s), iterations: E.it, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"])
+            .then(function (kek) { return S.decrypt({ name: "AES-GCM", iv: b64(w.i) }, kek, b64(w.k)); })
+            .then(function (K) { return K; }, function () { return null; });
+        });
+        return Promise.all(tries);
+      }).then(function (keys) {
+        var K = keys.filter(Boolean)[0];
+        if (!K) throw new Error("bad");
+        return S.importKey("raw", K, "AES-GCM", false, ["decrypt"]).then(function (k) { return S.decrypt({ name: "AES-GCM", iv: b64(E.iv) }, k, b64(E.ct)); });
+      }).then(function (buf) {
+        (0, eval)(new TextDecoder().decode(buf)); // window.Premium 등록
+        if (!window.Premium) throw new Error("load");
+        return true;
+      });
+    });
+  }
+  function opened() {
+    $("buy").style.display = "none"; $("form").style.display = "block";
+    $("sampleTag").style.display = "none"; $("report").style.display = "none";
+  }
+  $("codeGo").addEventListener("click", function () {
+    var c = $("code").value;
+    if (norm(c).length < 8) { $("codeMsg").className = "msg err"; $("codeMsg").textContent = "코드를 다시 확인해 주세요. (예: SAJU-AB12-CD34-EF56)"; return; }
+    $("codeMsg").className = "msg"; $("codeMsg").textContent = "확인 중…";
+    unlock(c).then(function () { store.set("saju_code", norm(c)); $("codeMsg").className = "msg ok"; $("codeMsg").textContent = "✓ 정식판이 열렸어요"; setTimeout(opened, 400); },
+      function () { $("codeMsg").className = "msg err"; $("codeMsg").textContent = "맞지 않는 코드예요. 대문자 · 숫자를 다시 확인해 주세요."; });
+  });
+  // 구매 글의 '바로 열기' 링크: pro.html#c=코드 (# 뒤는 서버로 가지 않음) → 읽고 주소창에서 지움
+  var hp = {}; location.hash.replace(/^#/, "").split("&").forEach(function (kv) { var i = kv.indexOf("="); if (kv) hp[i < 0 ? kv : kv.slice(0, i)] = i < 0 ? "1" : decodeURIComponent(kv.slice(i + 1)); });
+  if (location.hash) try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  function demoFill() { if (!hp.demo) return; $("y").value = "1994"; $("m").value = "9"; $("d").value = "22"; $("h").value = "8"; $("mi").value = "30"; setSeg("sexSeg", "여"); $("go").click(); }
+  var saved = hp.c || store.get("saju_code");
+  if (saved) unlock(saved).then(function () { store.set("saju_code", norm(saved)); opened(); demoFill(); }, function () {
+    store.del("saju_code");
+    if (hp.c) { $("code").value = hp.c; $("codeMsg").className = "msg err"; $("codeMsg").textContent = "링크의 코드가 맞지 않아요. 코드를 직접 넣어 주세요."; }
+  });
+
+  // ── 리포트 ──
+  function head(pillars, who) {
+    var px = pillars.slice().reverse().map(function (p) {
+      return '<span class="' + ELC[EL5[p.g]] + '">' + p.g + "<small>" + ({ 년: "해", 월: "달", 일: "날", 시: "시" })[p.pos] + '</small></span>';
+    }).join("") ;
+    var px2 = pillars.slice().reverse().map(function (p) { return '<span class="' + ELC[EL5[p.z]] + '">' + p.z + "</span>"; }).join("");
+    return '<div class="brand">AI 역술가 정식판 리포트</div><h2 style="margin:4px 0 0">' + who + '</h2><div class="px">' + px + '</div><div class="px" style="margin-top:0">' + px2 + "</div>";
+  }
+  function show(pillars, who, html) {
+    $("rhead").innerHTML = head(pillars, who);
+    $("rbody").innerHTML = html;
+    $("report").style.display = "block";
+    $("report").scrollIntoView({ behavior: "smooth" });
+  }
+  $("go").addEventListener("click", function () {
+    var sex = segVal("sexSeg");
+    if (!sex) { alert("성별을 골라 주세요. 10년 흐름(대운) 계산에 필요해요."); return; }
+    var r, hv = $("h").value;
+    try {
+      r = Saju.chart({ cal: segVal("cal"), leap: $("leap").checked, y: +$("y").value, m: +$("m").value, d: +$("d").value,
+        h: hv === "" ? null : +hv, mi: +$("mi").value, sex: sex, lon: Saju.CITIES[$("city").value] });
+    } catch (err) { alert("날짜를 다시 확인해 주세요. (없는 날짜이거나, 그해 그 달에 윤달이 없어요)"); return; }
+    var out = window.Premium.render(r, +$("y").value);
+    show(r.pillars, "나의 사주 리포트", out.html);
+  });
+  $("sampleBtn").addEventListener("click", function (e) {
+    e.preventDefault();
+    fetch("sample.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (S) {
+      $("sampleTag").style.display = "block";
+      show(S.pillars, S.who, S.html);
+    });
+  });
+  $("printBtn").addEventListener("click", function () { window.print(); });
+  $("shareBtn").addEventListener("click", function () {
+    var data = { title: "AI 역술가 · 2027 내 사주", text: "생년월일만 넣으면 2027년 내 사주를 바로 보여 줘요. 계산은 내 휴대폰 안에서만 해요.", url: SITE_URL };
+    if (navigator.share) navigator.share(data).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(SITE_URL).then(function () { alert("주소를 복사했어요. 카톡에 붙여 넣어 보내 주세요."); });
+    else prompt("이 주소를 복사해 보내 주세요", SITE_URL);
+  });
+})();
+</script>
+</body>
+</html>

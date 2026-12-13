@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /premium.enc.json
+Sitemap: https://ovio0314.github.io/ai-saju-2027/sitemap.xml
