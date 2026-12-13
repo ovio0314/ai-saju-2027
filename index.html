@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f7f3ee">
 <style>
-  :root { --bg:#f7f3ee; --card:#fff; --line:#ebe3d8; --text:#1f1a16; --sub:#6a5f55; --red:#d6313d; --gold:#a8781f; --green:#1f8a4c; --orange:#c2620c; }
+  :root { --bg:#f7f3ee; --card:#fff; --line:#ebe3d8; --text:#1f1a16; --sub:#6a5f55; --red:#d6313d; --gold:#7f5a12; --green:#1f8a4c; --orange:#c2620c; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
     font-size:16px; line-height:1.6; -webkit-text-size-adjust:100%; word-break:keep-all; }
@@ -16,14 +16,14 @@
   h1 { font-size:24px; line-height:1.3; margin:2px 0 4px; letter-spacing:-.5px; }
   h1 em { color:var(--red); font-style:normal; }
   .brand { font-size:13px; font-weight:800; color:var(--gold); }
-  .beta { font-size:12px; font-weight:800; color:#fff; background:var(--gold); border-radius:6px; padding:1px 6px; vertical-align:3px; }
+  .beta { font-size:13px; font-weight:800; color:#fff; background:var(--gold); border-radius:6px; padding:1px 6px; vertical-align:3px; }
   .sub { color:var(--sub); font-size:15px; margin:0; }
   .safe { font-size:14px; color:var(--green); font-weight:700; margin:6px 0 10px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin:10px 0; }
   .card h2 { font-size:18px; margin:0 0 8px; }
   .tags { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0; }
   .tag { font-size:13px; font-weight:700; background:#f1ebe2; color:var(--sub); border-radius:99px; padding:3px 10px; }
-  .ep { font-size:12px; font-weight:800; color:var(--gold); border:1px solid var(--gold); border-radius:6px; padding:0 6px; margin-right:6px; vertical-align:2px; }
+  .ep { font-size:13px; font-weight:800; color:var(--gold); border:1px solid var(--gold); border-radius:6px; padding:0 6px; margin-right:6px; vertical-align:2px; }
 
   /* 입력 */
   .row { display:flex; gap:8px; margin-top:8px; }
@@ -50,7 +50,7 @@
   .grid .gl { font-size:13px; font-weight:800; color:var(--sub); }
   .grid .gl.me { color:var(--red); }
   .tile { border-radius:10px; aspect-ratio:1/1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:900; }
-  .tile b { font-size:30px; line-height:1; } .tile span { font-size:12px; margin-top:2px; }
+  .tile b { font-size:30px; line-height:1; } .tile span { font-size:13px; margin-top:2px; }
   .tile.me { outline:3px solid var(--red); outline-offset:2px; }
   .t-나무 { background:#2f9e55; color:#fff; } .t-불 { background:#e0323e; color:#fff; } .t-흙 { background:#ecbd3c; color:#2b1f05; }
   .t-쇠 { background:#f3f1ec; color:#2b2622; border:1px solid #cfc8bd; } .t-물 { background:#262a35; color:#fff; } .t-empty { border:1px dashed #cfc8bd; color:#b3a898; }
@@ -78,10 +78,10 @@
 
   .cal { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
   .cal div { border-radius:10px; padding:7px 0; text-align:center; font-weight:900; font-size:15px; line-height:1.25; }
-  .cal small { display:block; font-size:12px; font-weight:800; }
+  .cal small { display:block; font-size:13px; font-weight:800; }
   .c-조심 { background:#fbd5d8; color:#a3111d; } .c-주의 { background:#fde9d4; color:#9a4a07; } .c-보통 { background:#f3efe9; color:#7d7268; }
   .c-무난 { background:#e6f4ea; color:#24743f; } .c-풀림 { background:#c9ebd4; color:#11602e; }
-  .legend { display:flex; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--sub); margin:8px 0 2px; }
+  .legend { display:flex; flex-wrap:wrap; gap:8px; font-size:13px; color:var(--sub); margin:8px 0 2px; }
   .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:3px; vertical-align:-1px; }
   .mlist { margin:8px 0 0; padding:0; list-style:none; }
   .mlist li { padding:6px 0; border-top:1px solid var(--line); font-size:15px; }
@@ -90,11 +90,32 @@
 
   .lk { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-top:1px solid var(--line); font-weight:800; }
   .lk small { display:block; color:var(--sub); font-weight:500; font-size:13px; }
-  .pill { font-size:12px; color:var(--gold); border:1px solid var(--gold); border-radius:99px; padding:1px 8px; white-space:nowrap; margin-left:8px; }
+  .pill { font-size:13px; color:var(--gold); border:1px solid var(--gold); border-radius:99px; padding:1px 8px; white-space:nowrap; margin-left:8px; }
   .yt { display:none; text-align:center; margin-top:10px; background:var(--red); color:#fff; border-radius:10px; padding:11px; font-weight:900; text-decoration:none; }
   footer { font-size:13px; color:var(--sub); margin-top:16px; }
   footer p { margin:4px 0; }
   footer a { color:var(--sub); }
+  /* 상세 풀이 카드 · 잠금 */
+  .fc { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin:10px 0; }
+  .fh { display:flex; align-items:center; gap:6px; font-size:18px; }
+  .fh .st { margin-left:auto; color:#e0a21a; font-size:15px; letter-spacing:1px; }
+  .fhead { font-size:19px; font-weight:900; margin:4px 0 6px; color:var(--red); line-height:1.4; }
+  .fc h3 { font-size:16px; margin:14px 0 4px; padding-top:10px; border-top:1px solid var(--line); }
+  .fc .p { line-height:1.75; margin:6px 0; }
+  .fc ul.tips { margin:4px 0 0; padding-left:20px; } .fc ul.tips li { margin:3px 0; }
+  .fade { position:relative; max-height:none; }
+  .fade:after { content:""; position:absolute; left:0; right:0; bottom:0; height:48px; background:linear-gradient(rgba(255,255,255,0),var(--card)); }
+  .freeline { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--sub); margin:8px 0 6px; }
+  .freeline:before, .freeline:after { content:""; flex:1; border-top:1px dashed #d9cfc3; }
+  .tease { font-size:15px; font-weight:800; margin:6px 0; }
+  .toc { list-style:none; padding:0; margin:6px 0 0; } .toc li { font-size:15px; color:#5a5048; padding:7px 0; border-top:1px solid var(--line); }
+  .basis { font-size:13px; color:#7f5a12; background:#fbf6ec; border-radius:8px; padding:6px 9px; margin:10px 0 0; line-height:1.5; }
+  .lockcard { background:#fffaf2; border:1px solid #f0d9b5; border-radius:14px; padding:16px 14px; margin:10px 0; text-align:center; box-shadow:0 3px 12px rgba(0,0,0,.07); }
+  .lockcard b { font-size:17px; } .lockcard p { margin:4px 0 10px; font-size:14px; color:var(--sub); }
+  .lockcard button, .lockcard a.b-pay { display:block; width:100%; box-sizing:border-box; font:inherit; font-size:17px; font-weight:900; border-radius:12px; min-height:52px; padding:12px; margin-top:6px; cursor:pointer; text-decoration:none; }
+  .b-sub { background:#ff0033; color:#fff; border:0; } .b-pay { background:#fff; color:#1f1a17; border:1.5px solid #cfc4b8; }
+  .lockcard small { display:block; font-size:13px; color:var(--sub); margin-top:8px; line-height:1.5; }
+  .okbar { font-size:13px; font-weight:800; color:var(--green); margin-top:8px; }
 </style>
 </head>
 <body>
@@ -127,6 +148,12 @@
       <div class="els" id="els"></div>
       <p class="note">빨간 테두리 = '나'를 뜻하는 태어난 날 글자</p>
     </section>
+
+    <section class="card" style="padding-bottom:4px">
+      <h2>🔮 내 운세 자세히</h2>
+      <p class="sub" style="font-size:14px">금전 · 연애 · 이직 · 결혼 · 자녀운을 내 사주 여덟 글자 전체로 풀었어요.</p>
+    </section>
+    <div id="fortunes"></div>
 
     <details open>
       <summary><span class="ep">8편</span>빨간 글자 · 2027 나에게는</summary>
@@ -175,18 +202,6 @@
     </details>
 
     <details>
-      <summary>🔒 정식판에서 열려요</summary>
-      <div class="in">
-        <div class="lk"><div>💰 금전운<small>타고난 돈 그릇 · 돈이 새는 구멍 · 돈 들어오는 달</small></div><span class="pill">준비 중</span></div>
-        <div class="lk"><div>💕 연애운<small>끌리는 사람 · 매력 글자 · 인연 들어오는 달</small></div><span class="pill">준비 중</span></div>
-        <div class="lk"><div>💼 이직운<small>나에게 맞는 일 방식 · 움직이기 좋은 달</small></div><span class="pill">준비 중</span></div>
-        <div class="lk"><div>💍 결혼운<small>배우자 자리 · 인연이 들어오는 10년</small></div><span class="pill">준비 중</span></div>
-        <div class="lk"><div>👶 자녀운<small>자녀 자리 · 나와 자녀의 궁합</small></div><span class="pill">준비 중</span></div>
-        <a class="yt" id="yt" target="_blank" rel="noopener">▶ 유튜브 구독하고 정식판 소식 받기</a>
-      </div>
-    </details>
-
-    <details>
       <summary>계산 메모</summary>
       <div class="in"><ul id="notes" style="margin:0; padding-left:18px; font-size:14px; color:var(--sub)"></ul></div>
     </details>
@@ -195,14 +210,21 @@
   <footer>
     <p>· 전통 명리 규칙으로 계산해요. 같은 입력이면 늘 같은 답이 나와요.</p>
     <p>· 재미와 자기 이해용으로 봐 주세요. 큰 결정은 상황을 보고 하세요.</p>
+    <p>· 풀이 문장은 AI 역술가(Claude)가 전통 규칙마다 미리 써 둔 문장을 내 사주에 맞게 골라 보여 줘요.</p>
+    <p>· 열람 확인(구독 · 후원)은 자율이에요. 이 기기에는 '열림 표시'만 남고 생년월일은 남지 않아요.</p>
     <p>· 서울 기준 시간 보정(약 -32분) · 1987/88 서머타임 반영 · 만세력 <a href="LICENSE-lunar-javascript.txt">lunar-javascript</a>(MIT)</p>
   </footer>
 </main>
 <script src="lunar.js"></script>
 <script src="data.js"></script>
 <script src="saju.js"></script>
+<script src="reading.js"></script>
 <script>
-  var CHANNEL_URL = ""; // 유튜브 채널 주소를 넣으면 '구독' 버튼이 보여요
+  var CHANNEL_URL = "https://www.youtube.com/@ai.dangbun?sub_confirmation=1"; // AI 업무당번
+  var TOSS_ID = ""; // 후원 링크(카카오페이 송금코드 등). 넣으면 '990원 후원하기(선택)' 버튼이 보여요. 열람과는 별개(후원 안 해도 열림)
+  var PRICE = 990;
+  function tier() { try { return localStorage.getItem("saju_unlock") || ""; } catch (e) { return ""; } }
+  function setTier(t) { try { localStorage.setItem("saju_unlock", t); } catch (e) {} }
   var $ = function (id) { return document.getElementById(id); };
   function opts(el, list, sel) { el.innerHTML = list.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === sel ? " selected" : "") + ">" + o[1] + "</option>"; }).join(""); }
   var ys = []; for (var y = 2015; y >= 1930; y--) ys.push([String(y), y + "년"]); opts($("y"), ys, "1990");
@@ -230,6 +252,49 @@
   var monthText = function (list) { return list.length ? list.map(function (m) { return m.label; }).join(" · ") : "없음"; };
   function tile(ch, me) { var e = Saju.EL[ch], ko = Saju.STEM_KO[ch] || Saju.BR_KO[ch]; return '<div class="tile t-' + e + (me ? " me" : "") + '"><b>' + ch + "</b><span>" + ko + " · " + e + "</span></div>"; }
 
+  var LAST = null;
+  var stars = function (k) { return k ? "★★★★★".slice(0, k) + "☆☆☆☆☆".slice(0, 5 - k) : ""; };
+  function renderFortunes() {
+    var r = LAST, open = !!tier(), out = Reading.build(r, +$("y").value);
+    var P = function (t) { return '<p class="p">' + t + "</p>"; };
+    var lock = open ? "" : '<div class="lockcard"><b>🔓 5가지 운 전부 열기</b>'
+      + '<p>금전 · 연애 · 이직 · 결혼 · 자녀운, 2027년 달별 흐름과 실천법까지</p>'
+      + '<button class="b-sub" data-act="sub">▶ 유튜브 구독하고 전체 열기 (무료)</button>'
+      + '<small>확인 절차는 없어요. 눌러 주시면 믿고 열어 드려요.</small>'
+      + (TOSS_ID ? '<a class="b-pay" href="' + TOSS_ID + '" target="_blank" rel="noopener">☕ ' + PRICE + "원 후원하기 (선택)</a>" : "")
+      + "<small>사주는 재미와 참고로 봐 주세요. 열림 표시만 이 기기에 남고 생년월일은 어디에도 남지 않아요.</small></div>";
+    var html = out.list.map(function (x, k) {
+      var h = '<div class="fc" id="f-' + x.key + '"><div class="fh">' + x.icon + " <b>" + x.title + '</b><span class="st">' + stars(x.stars) + "</span></div>"
+        + '<div class="fhead">' + x.head + "</div>";
+      if (x.needSex) return h + x.preview.map(P).join("") + "</div>";
+      if (open) {
+        h += x.preview.map(P).join("") + x.sections.map(function (s) { return "<h3>" + s.h + "</h3>" + (s.ps ? s.ps.map(P).join("") : '<ul class="tips">' + s.list.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul>"); }).join("");
+        if (x.foot) h += '<p class="note">' + x.foot + "</p>";
+        return h + '<p class="basis">' + x.basis + "</p></div>";
+      }
+      var toc = '<ul class="toc">' + x.sections.map(function (s) { return "<li>🔒 " + s.h + "</li>"; }).join("") + "</ul>";
+      if (k === 0) { // 금전운: 미리보기 무료
+        h += '<div class="fade">' + x.preview.map(P).join("") + "</div>"
+          + '<div class="freeline">여기까지 무료</div>' + (x.tease ? '<p class="tease">🔒 ' + x.tease + "</p>" : "") + toc;
+      } else h += toc;
+      return h + '<p class="basis">' + x.basis + "</p></div>" + (k === 0 ? lock : "");
+    }).join("");
+    $("fortunes").innerHTML = html;
+  }
+  // 구독 버튼: 1번 = 유튜브 새 탭 → 돌아와서 '구독했어요' = 열림 (자율)
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button[data-act]");
+    if (!b) return;
+    if (!b.dataset.went) {
+      window.open(CHANNEL_URL, "_blank", "noopener");
+      b.dataset.went = "1";
+      b.textContent = "✓ 구독했어요 — 전체 열기";
+      return;
+    }
+    setTier("sub");
+    renderFortunes();
+    $("f-money").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   $("go").addEventListener("click", function () {
     var r;
     try {
@@ -249,6 +314,7 @@
       ["📊 생년 점수", '<span class="' + scoreCls + '">' + sign(yr.score) + "점</span> · 30개 생년 중 " + rank],
       ["⚠️ 조심할 달", '<span class="red">' + monthText(mo.bad) + "</span>"],
       ["🌿 풀리는 달", '<span class="green">' + monthText(mo.good) + "</span>"],
+      ["💰 금전운", (function () { var x = Reading.build(r, +$("y").value).list[0]; return x.head + '<small>' + stars(x.stars) + " · 아래 '내 운세 자세히'</small>"; })()],
       ["🔁 삼재", sj.in2027 ? '<span class="orange">2027년 ' + sj.in2027 + "</span>" : "2027년은 삼재 아님"],
     ].map(function (x) { return '<li><span class="k">' + x[0] + '</span><span class="v">' + x[1] + "</span></li>"; }).join("");
 
@@ -295,8 +361,10 @@
     $("mlist").innerHTML = mo.bad.map(function (m) { return '<li><b class="red">조심 ' + m.label + "</b>" + m.range + "<br><span>" + why(m) + "</span></li>"; }).join("")
       + mo.good.map(function (m) { return '<li><b class="green">풀림 ' + m.label + "</b>" + m.range + "<br><span>" + why(m) + "</span></li>"; }).join("");
 
+    // 상세 풀이
+    LAST = r;
+    renderFortunes();
     $("notes").innerHTML = r.notes.map(function (n) { return "<li>" + n + "</li>"; }).join("");
-    if (CHANNEL_URL) { $("yt").href = CHANNEL_URL; $("yt").style.display = "block"; }
     $("out").style.display = "block";
     $("out").scrollIntoView({ behavior: "smooth" });
   });
