@@ -144,7 +144,7 @@
     <div class="lab">태어난 곳 — 시·도 고르고 시·군·구 고르기</div>
     <div class="row"><select id="prov" aria-label="시 · 도"></select><select id="city" aria-label="시 · 군 · 구"></select></div>
     <button class="go" id="go" type="button">내 사주 보기</button>
-    <div class="tags"><span class="tag">3편 삼재</span><span class="tag">4편 생년 점수</span><span class="tag">5~7편 띠 달력</span><span class="tag">8편 빨간 글자</span></div>
+    <div class="tags"><span class="tag">3편 삼재</span><span class="tag">4편 생년 점수</span><span class="tag">5~9편 띠 달력</span><span class="tag">8편 빨간 글자</span></div>
   </section>
 
   <div id="out">
@@ -204,8 +204,9 @@
     </details>
 
     <details>
-      <summary><span class="ep">5~7편</span><span id="animalH">내 띠 12달 달력</span></summary>
+      <summary><span class="ep">5~9편</span><span id="animalH">내 띠 12달 달력</span></summary>
       <div class="in">
+        <p id="zline" style="margin:0 0 10px; padding:12px 14px; border-radius:14px; background:#faf5ec; border:1px solid #eadfcb; font-size:15px; line-height:1.6"></p>
         <p class="note" id="ipchun" style="margin-top:0"></p>
         <div class="cal" id="cal12"></div>
         <div class="legend"><span><i style="background:#fbd5d8"></i>조심</span><span><i style="background:#fde9d4"></i>주의</span><span><i style="background:#f3efe9"></i>보통</span><span><i style="background:#e6f4ea"></i>무난+</span><span><i style="background:#c9ebd4"></i>풀림</span></div>
@@ -419,6 +420,13 @@
     $("animalH").textContent = r.animal + "띠 12달 달력";
     var calAnimal = Saju.ANIMAL["子丑寅卯辰巳午未申酉戌亥"[((+$("y").value - 4) % 12 + 12) % 12]];
     $("ipchun").textContent = calVal() === "solar" && calAnimal !== r.animal ? "입춘(2월 4일 무렵) 전에 태어나서 " + calAnimal + "띠가 아니라 " + r.animal + "띠로 봤어요." : "";
+    // 9편~ 띠별 한 줄: 가장 좋은 달에 큰일, 가장 센 달은 지키기 (영상과 같은 문장 틀)
+    var zb = mo.all.reduce(function (a, m) { return m.score > a.score ? m : a; }), zw = mo.all.reduce(function (a, m) { return m.score < a.score ? m : a; });
+    var zr = function (m) { return m.label + "(" + m.range + ")"; };
+    $("zline").innerHTML = "<b>" + r.animal + "띠 2027 한 줄</b><br>"
+      + (zb.score > 0 ? '가장 좋은 달은 <b class="green">' + zr(zb) + "</b>. 이사 · 이직 · 큰 계약 같은 큰일은 이 무렵에. " : "크게 풀리는 달은 없고 고른 해예요. ")
+      + (zw.score < 0 ? '가장 조심할 달은 <b class="red">' + zr(zw) + "</b>. 이 달엔 벌이지 말고 지키기." : "크게 조심할 달도 없어요.")
+      + (r.animal === "양" ? "<br>2027년은 양의 해 — 내 띠의 해는 주목받는 만큼 예민한 해예요." : "");
     $("cal12").innerHTML = mo.all.map(function (m) {
       return '<div class="c-' + m.grade.replace("+", "") + '">' + m.label.replace("2028년 ", "28년 ") + "<small>" + m.grade + " " + sign(m.score) + "</small></div>";
     }).join("");
