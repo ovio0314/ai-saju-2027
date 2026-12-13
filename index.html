@@ -6,182 +6,196 @@
 <title>AI 역술가 · 2027 내 사주 계산기 (테스트판)</title>
 <meta name="description" content="생년월일만 넣으면 내 사주 여덟 글자, 빨간 글자(불) 개수, 2027년 한 줄 풀이, 내 띠 조심할 달을 바로 보여 줘요. 계산은 내 휴대폰 안에서만 해요.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f3ee">
 <style>
-  :root { --bg:#120708; --card:#22100f; --line:#4a2420; --text:#f6ece0; --dim:#b49a86; --gold:#f3c969; --gold2:#ffe39a; --red:#ff4d5e; --green:#7fe0a0; }
+  :root { --bg:#f7f3ee; --card:#fff; --line:#ebe3d8; --text:#1f1a16; --sub:#6a5f55; --red:#d6313d; --gold:#a8781f; --green:#1f8a4c; --orange:#c2620c; }
   * { box-sizing:border-box; }
-  body { margin:0; background:radial-gradient(90% 50% at 50% 0%, #3a0f12 0%, var(--bg) 70%) fixed; color:var(--text);
-    font-family:-apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; line-height:1.5; }
-  main { max-width:520px; margin:0 auto; padding:20px 16px 60px; }
-  .tag { color:var(--gold); font-weight:800; font-size:14px; }
-  .tag i { display:inline-block; width:9px; height:9px; border-radius:5px; background:var(--red); margin-right:6px; font-style:normal; }
-  h1 { font-size:27px; margin:8px 0 6px; letter-spacing:-.5px; line-height:1.25; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size:16px; line-height:1.6; -webkit-text-size-adjust:100%; word-break:keep-all; }
+  main { max-width:480px; margin:0 auto; padding:14px 14px 40px; }
+  h1 { font-size:24px; line-height:1.3; margin:2px 0 4px; letter-spacing:-.5px; }
   h1 em { color:var(--red); font-style:normal; }
-  .beta { display:inline-block; font-size:12px; font-weight:800; color:#2a1a05; background:var(--gold); border-radius:99px; padding:2px 9px; vertical-align:middle; }
-  .lock-note { background:rgba(127,224,160,.08); border:1px solid #2f6b46; color:#bfeccd; border-radius:12px; padding:10px 12px; font-size:14px; margin:12px 0 18px; }
-  .card { background:rgba(34,16,15,.92); border:1px solid var(--line); border-radius:18px; padding:16px; margin:14px 0; }
-  .card h2 { font-size:19px; margin:0 0 10px; }
-  label.f { display:block; font-weight:800; font-size:14px; color:var(--dim); margin:12px 0 6px; }
-  .row { display:flex; gap:8px; }
-  select, button { font:inherit; }
-  select { flex:1; min-width:0; background:#2e1614; color:var(--text); border:1px solid var(--line); border-radius:12px; padding:11px 8px; font-size:16px; }
-  .seg { display:flex; gap:6px; }
-  .seg button { flex:1; background:#2e1614; color:var(--dim); border:1px solid var(--line); border-radius:12px; padding:10px 0; font-weight:800; font-size:15px; }
-  .seg button.on { background:var(--gold); color:#2a1a05; border-color:var(--gold); }
-  .chk { display:flex; align-items:center; gap:6px; margin-top:8px; font-size:14px; color:var(--dim); }
-  .go { width:100%; margin-top:18px; background:linear-gradient(180deg,#ff5d6c,#c8202f); color:#fff; border:0; border-radius:14px; padding:15px; font-size:18px; font-weight:900; }
-  .hint { font-size:13px; color:var(--dim); margin-top:6px; }
+  .brand { font-size:13px; font-weight:800; color:var(--gold); }
+  .beta { font-size:12px; font-weight:800; color:#fff; background:var(--gold); border-radius:6px; padding:1px 6px; vertical-align:3px; }
+  .sub { color:var(--sub); font-size:15px; margin:0; }
+  .safe { font-size:14px; color:var(--green); font-weight:700; margin:6px 0 10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin:10px 0; }
+  .card h2 { font-size:18px; margin:0 0 8px; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0; }
+  .tag { font-size:13px; font-weight:700; background:#f1ebe2; color:var(--sub); border-radius:99px; padding:3px 10px; }
+  .ep { font-size:12px; font-weight:800; color:var(--gold); border:1px solid var(--gold); border-radius:6px; padding:0 6px; margin-right:6px; vertical-align:2px; }
+
+  /* 입력 */
+  .row { display:flex; gap:8px; margin-top:8px; }
+  .lab { font-size:14px; font-weight:800; color:var(--sub); margin:12px 0 0; }
+  select { flex:1; min-width:0; font:inherit; font-size:16px; background:#fbf9f6; color:var(--text); border:1px solid #d9cfc2; border-radius:10px; padding:10px 8px; }
+  .seg { display:flex; background:#f1ebe2; border-radius:10px; padding:3px; flex:1; }
+  .seg button { flex:1; font:inherit; font-size:15px; font-weight:800; background:none; border:0; border-radius:8px; padding:8px 0; color:var(--sub); }
+  .seg button.on { background:#fff; color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .chk { display:flex; align-items:center; gap:4px; font-size:14px; color:var(--sub); white-space:nowrap; }
+  .go { width:100%; margin-top:14px; font:inherit; font-size:18px; font-weight:900; color:#fff; background:var(--red); border:0; border-radius:12px; padding:14px; }
+
+  /* 결과 */
   #out { display:none; }
-  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; text-align:center; }
-  .grid .lab { font-size:12px; font-weight:800; color:var(--dim); }
-  .grid .lab.me { color:var(--gold2); }
-  .tile { border-radius:14px; aspect-ratio:1/1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:900; border:2px solid rgba(0,0,0,.25); }
-  .tile b { font-size:34px; line-height:1; }
-  .tile span { font-size:11px; margin-top:3px; opacity:.9; }
-  .tile.me { box-shadow:0 0 0 3px var(--gold2), 0 0 18px rgba(255,227,154,.6); }
-  .t-나무 { background:#3fae5a; color:#fff; } .t-불 { background:#e5323f; color:#fff; } .t-흙 { background:#e6b93f; color:#2a1a05; }
-  .t-쇠 { background:#eeeae4; color:#2a2222; } .t-물 { background:#1b1d26; color:#fff; border-color:#6b6f80; } .t-empty { background:transparent; border:2px dashed var(--line); color:var(--dim); }
-  .bars div { display:flex; align-items:center; gap:8px; margin:6px 0; font-weight:800; font-size:15px; }
-  .bars .n { width:42px; } .bars .bar { flex:1; height:16px; background:#2e1614; border-radius:8px; overflow:hidden; } .bars .bar i { display:block; height:100%; border-radius:8px; }
-  .bars .c { width:28px; text-align:right; color:var(--dim); }
-  .big { font-size:40px; font-weight:900; color:var(--red); text-shadow:0 0 18px rgba(255,77,94,.6); }
-  .y27 { font-size:22px; font-weight:900; color:var(--gold2); margin:2px 0 6px; }
-  .mon { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 10px; }
-  .mon span { border-radius:99px; padding:5px 11px; font-weight:800; font-size:14px; }
-  .mon .b { background:#5a0f18; border:1px solid var(--red); } .mon .g { background:#123522; border:1px solid var(--green); color:var(--green); }
-  .locked { position:relative; opacity:.92; }
-  .locked .lk { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); font-weight:800; }
-  .locked .lk:last-child { border-bottom:0; }
-  .locked .lk small { color:var(--dim); font-weight:700; display:block; font-size:12px; }
-  .pill { font-size:12px; color:var(--gold); border:1px solid var(--gold); border-radius:99px; padding:2px 8px; white-space:nowrap; }
-  .notes { font-size:13px; color:var(--dim); padding-left:18px; margin:6px 0 0; }
-  .yt { display:none; text-align:center; margin-top:12px; background:#2e1614; border:1px solid var(--gold); color:var(--gold2); border-radius:12px; padding:12px; font-weight:900; text-decoration:none; }
-  footer { font-size:12px; color:var(--dim); margin-top:26px; }
-  footer p { margin:6px 0; }
-  .ep { display:inline-block; font-size:12px; font-weight:900; color:#2a1a05; background:var(--gold2); border-radius:6px; padding:1px 7px; margin-right:6px; vertical-align:2px; }
-  .eps { margin:0; padding-left:0; list-style:none; font-size:14px; }
-  .eps li { padding:7px 0; border-bottom:1px solid var(--line); }
-  .eps li:last-child { border-bottom:0; }
-  .eps a { color:var(--gold2); font-weight:800; text-decoration:none; }
-  .score { font-size:44px; font-weight:900; line-height:1.1; }
-  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
-  .chip { border-radius:10px; padding:6px 10px; font-size:14px; font-weight:800; background:#2e1614; border:1px solid var(--line); }
-  .chip.good { border-color:var(--green); color:var(--green); } .chip.bad { border-color:var(--red); color:#ffb3ba; }
-  .dist div { display:flex; align-items:center; gap:8px; margin:5px 0; font-size:14px; font-weight:800; }
-  .dist .n { width:66px; } .dist .bar { flex:1; height:14px; background:#2e1614; border-radius:7px; overflow:hidden; } .dist .bar i { display:block; height:100%; background:#6e4a40; }
-  .dist .me .bar i { background:var(--red); } .dist .me { color:var(--red); } .dist .p { width:44px; text-align:right; color:var(--dim); }
-  table.cal { width:100%; border-collapse:collapse; font-size:14px; }
-  table.cal td { padding:8px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
-  table.cal td.m { font-weight:900; white-space:nowrap; width:78px; } table.cal td.m small { display:block; color:var(--dim); font-weight:700; font-size:11px; }
-  .g { display:inline-block; border-radius:99px; padding:2px 9px; font-weight:900; font-size:13px; white-space:nowrap; }
-  .g-조심 { background:#5a0f18; color:#fff; border:1px solid var(--red); } .g-주의 { background:#3d2410; color:#ffc58a; border:1px solid #c47a2c; }
-  .g-보통 { background:#2e1614; color:var(--dim); border:1px solid var(--line); } .g-무난\+ { background:#16301f; color:#a9e8bd; border:1px solid #2f6b46; } .g-풀림 { background:#123522; color:var(--green); border:1px solid var(--green); }
-  .why { color:var(--dim); font-size:13px; margin-top:3px; }
+  .sum { border:2px solid var(--red); }
+  .sum ul { list-style:none; margin:0; padding:0; }
+  .sum li { display:flex; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); }
+  .sum li:last-child { border-bottom:0; }
+  .sum .k { flex:0 0 104px; font-size:14px; font-weight:800; color:var(--sub); padding-top:1px; white-space:nowrap; }
+  .sum .v { font-weight:800; }
+  .sum .v small { display:block; font-weight:500; color:var(--sub); font-size:14px; }
+  .red { color:var(--red); } .green { color:var(--green); } .orange { color:var(--orange); }
+
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; text-align:center; }
+  .grid .gl { font-size:13px; font-weight:800; color:var(--sub); }
+  .grid .gl.me { color:var(--red); }
+  .tile { border-radius:10px; aspect-ratio:1/1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:900; }
+  .tile b { font-size:30px; line-height:1; } .tile span { font-size:12px; margin-top:2px; }
+  .tile.me { outline:3px solid var(--red); outline-offset:2px; }
+  .t-나무 { background:#2f9e55; color:#fff; } .t-불 { background:#e0323e; color:#fff; } .t-흙 { background:#ecbd3c; color:#2b1f05; }
+  .t-쇠 { background:#f3f1ec; color:#2b2622; border:1px solid #cfc8bd; } .t-물 { background:#262a35; color:#fff; } .t-empty { border:1px dashed #cfc8bd; color:#b3a898; }
+  .els { display:flex; gap:6px; margin-top:10px; }
+  .els span { flex:1; text-align:center; border-radius:8px; padding:5px 0; font-size:14px; font-weight:800; }
+
+  details { background:var(--card); border:1px solid var(--line); border-radius:14px; margin:10px 0; overflow:hidden; }
+  summary { list-style:none; cursor:pointer; padding:13px 14px; font-size:17px; font-weight:800; display:flex; align-items:center; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"펼치기 ▾"; margin-left:auto; font-size:13px; color:var(--sub); font-weight:700; }
+  details[open] summary::after { content:"접기 ▴"; }
+  details .in { padding:0 14px 14px; }
+  .lead { font-size:20px; font-weight:900; margin:0 0 4px; }
+  .p { margin:4px 0; }
+  .note { font-size:14px; color:var(--sub); margin:8px 0 0; }
+
+  .dist div { display:flex; align-items:center; gap:8px; margin:4px 0; font-size:14px; font-weight:700; }
+  .dist .n { width:84px; } .dist .bar { flex:1; height:10px; background:#f1ebe2; border-radius:5px; overflow:hidden; }
+  .dist .bar i { display:block; height:100%; background:#cdbfae; } .dist .pc { width:48px; text-align:right; color:var(--sub); }
+  .dist .me { color:var(--red); } .dist .me .bar i { background:var(--red); }
+
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0; }
+  .chip { font-size:14px; font-weight:700; border-radius:8px; padding:4px 9px; background:#f1ebe2; }
+  .chip.good { background:#e3f3e9; color:var(--green); } .chip.bad { background:#fde6e7; color:var(--red); }
+
+  .cal { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+  .cal div { border-radius:10px; padding:7px 0; text-align:center; font-weight:900; font-size:15px; line-height:1.25; }
+  .cal small { display:block; font-size:12px; font-weight:800; }
+  .c-조심 { background:#fbd5d8; color:#a3111d; } .c-주의 { background:#fde9d4; color:#9a4a07; } .c-보통 { background:#f3efe9; color:#7d7268; }
+  .c-무난 { background:#e6f4ea; color:#24743f; } .c-풀림 { background:#c9ebd4; color:#11602e; }
+  .legend { display:flex; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--sub); margin:8px 0 2px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:3px; vertical-align:-1px; }
+  .mlist { margin:8px 0 0; padding:0; list-style:none; }
+  .mlist li { padding:6px 0; border-top:1px solid var(--line); font-size:15px; }
+  .mlist b { margin-right:6px; }
+  .mlist span { color:var(--sub); font-size:14px; }
+
+  .lk { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-top:1px solid var(--line); font-weight:800; }
+  .lk small { display:block; color:var(--sub); font-weight:500; font-size:13px; }
+  .pill { font-size:12px; color:var(--gold); border:1px solid var(--gold); border-radius:99px; padding:1px 8px; white-space:nowrap; margin-left:8px; }
+  .yt { display:none; text-align:center; margin-top:10px; background:var(--red); color:#fff; border-radius:10px; padding:11px; font-weight:900; text-decoration:none; }
+  footer { font-size:13px; color:var(--sub); margin-top:16px; }
+  footer p { margin:4px 0; }
+  footer a { color:var(--sub); }
 </style>
 </head>
 <body>
 <main>
-  <div class="tag"><i></i>AI 역술가 · 2027 운세</div>
+  <div class="brand">AI 역술가 · 2027 운세</div>
   <h1>2027 <em>내 사주</em> 계산기 <span class="beta">테스트판</span></h1>
-  <div class="hint">생년월일만 넣으면 내 사주 여덟 글자 · 빨간 글자(불) 개수 · 2027년 한 줄 풀이 · 내 띠 조심할 달을 바로 보여 줘요.</div>
-  <div class="lock-note">🔒 입력한 정보는 <b>이 휴대폰(브라우저) 안에서만 계산</b>돼요. 어디에도 저장하거나 보내지 않아요. 창을 닫으면 사라져요.</div>
+  <p class="sub">생년월일만 넣으면 영상에서 본 내용을 내 사주로 바로 보여 줘요.</p>
+  <div class="safe">🔒 계산은 이 휴대폰 안에서만 해요. 저장 · 전송하지 않아요.</div>
 
   <section class="card">
-    <h2>📺 영상에서 본 내용, 내 걸로 확인하기</h2>
-    <ul class="eps">
-      <li><span class="ep">8편</span>사주에 빨간 글자(불) 0개면, 2027년에 처음 생기는 일</li>
-      <li><span class="ep">7편</span>2027 12띠 조심할 달, 한 장 정리</li>
-      <li><span class="ep">5·6편</span>소띠 · 말띠 2027 달력</li>
-      <li><span class="ep">4편</span>80 · 90 · 00년대생 2027 띠별 운세 1위와 꼴찌</li>
-      <li><span class="ep">3편</span>삼재가 끝나는 해, 2027</li>
-    </ul>
-    <div class="hint">아래에 생년월일을 넣으면 영상과 같은 규칙으로 내 결과를 보여 줘요.</div>
-  </section>
-
-  <section class="card">
-    <h2>태어난 날 넣기</h2>
-    <label class="f">달력</label>
     <div class="seg" id="cal"><button type="button" data-v="solar" class="on">양력</button><button type="button" data-v="lunar">음력</button></div>
-    <label class="chk" id="leapWrap" style="display:none"><input type="checkbox" id="leap"> 윤달이에요</label>
-    <label class="f">생년월일</label>
-    <div class="row"><select id="y"></select><select id="m"></select><select id="d"></select></div>
-    <label class="f">태어난 시 (모르면 '모름')</label>
-    <div class="row"><select id="h"></select><select id="mi"></select></div>
-    <label class="f">성별 (연애운 한 줄에만 써요)</label>
-    <div class="seg" id="sex"><button type="button" data-v="" class="on">선택 안 함</button><button type="button" data-v="여">여자</button><button type="button" data-v="남">남자</button></div>
-    <label class="f">태어난 곳 (시간 보정용)</label>
-    <div class="row"><select id="city"></select></div>
+    <div class="row"><select id="y" aria-label="태어난 해"></select><select id="m" aria-label="월"></select><select id="d" aria-label="일"></select></div>
+    <label class="chk" id="leapWrap" style="display:none; margin-top:6px"><input type="checkbox" id="leap"> 윤달이에요</label>
+    <div class="lab">태어난 시 (몰라도 돼요)</div>
+    <div class="row"><select id="h" aria-label="시"></select><select id="mi" aria-label="분"></select></div>
+    <div class="row"><select id="sex" aria-label="성별"><option value="">성별 선택 안 함</option><option value="여">여자</option><option value="남">남자</option></select><select id="city" aria-label="태어난 곳"></select></div>
     <button class="go" id="go" type="button">내 사주 보기</button>
+    <div class="tags"><span class="tag">3편 삼재</span><span class="tag">4편 생년 점수</span><span class="tag">5~7편 띠 달력</span><span class="tag">8편 빨간 글자</span></div>
   </section>
 
   <div id="out">
+    <section class="card sum">
+      <h2>한눈에 보기</h2>
+      <ul id="sum"></ul>
+    </section>
+
     <section class="card">
       <h2>내 사주 여덟 글자</h2>
       <div class="grid" id="grid"></div>
-      <div class="hint">색깔 = 다섯 기운 · 나무 초록 · 불 빨강 · 흙 노랑 · 쇠 흰색 · 물 검정. 금색 테두리 = '나'를 뜻하는 태어난 날 글자.</div>
-      <div class="bars" id="bars" style="margin-top:12px"></div>
+      <div class="els" id="els"></div>
+      <p class="note">빨간 테두리 = '나'를 뜻하는 태어난 날 글자</p>
     </section>
 
-    <section class="card" id="sec8">
-      <h2><span class="ep">8편</span>🔥 빨간 글자(불)</h2>
-      <div class="big" id="fire"></div>
-      <div id="fireText"></div>
-      <div class="hint" style="margin-top:10px">80~00년대생(1980~2009년생 10,958일)을 태어난 시 빼고 셌을 때, 나는 어디쯤?</div>
-      <div class="dist" id="dist"></div>
-    </section>
+    <details open>
+      <summary><span class="ep">8편</span>빨간 글자 · 2027 나에게는</summary>
+      <div class="in">
+        <p class="lead" id="fireLead"></p>
+        <p class="p" id="fireText"></p>
+        <div class="dist" id="dist"></div>
+        <p class="note">80~00년대생 10,958일을 태어난 시 빼고 센 비율</p>
+        <hr style="border:0; border-top:1px solid var(--line); margin:12px 0">
+        <p class="note" id="meLine" style="margin-top:0"></p>
+        <p class="lead" id="y27t"></p>
+        <p class="p" id="y27b"></p>
+        <p class="p" id="y27e" style="font-weight:800"></p>
+        <p class="note" id="rule"></p>
+      </div>
+    </details>
 
-    <section class="card">
-      <h2><span class="ep">8편</span>2027년, 나에게는</h2>
-      <div class="hint" id="meLine"></div>
-      <div class="y27" id="y27t"></div>
-      <div id="y27b"></div>
-      <div id="y27e" style="color:var(--gold2); font-weight:800; margin-top:6px"></div>
-      <div class="hint" id="rule" style="margin-top:8px"></div>
-    </section>
+    <details>
+      <summary><span class="ep">4편</span>내 생년 2027 점수</summary>
+      <div class="in">
+        <p class="note" id="yearLine" style="margin-top:0"></p>
+        <p class="lead" id="yScore"></p>
+        <div class="chips" id="yRel"></div>
+        <p class="note">태어난 해 글자와 2027년 丁未의 관계만 본 공식이에요. 1위 02년생 말띠 +4 · 꼴찌 85 · 97 · 09년생 소띠 -5</p>
+      </div>
+    </details>
 
-    <section class="card">
-      <h2><span class="ep">4편</span>내 생년 2027 점수</h2>
-      <div class="hint" id="yearLine"></div>
-      <div class="score" id="yScore"></div>
-      <div class="chips" id="yRel"></div>
-      <div id="yRank" style="font-weight:800"></div>
-      <div class="hint">점수는 태어난 해 글자(년주)와 2027년 丁未 사이 전통 관계만 본 단순 공식이에요. 1위 02년생 말띠 +4 · 꼴찌 85 · 97 · 09년생 소띠 -5.</div>
-    </section>
+    <details>
+      <summary><span class="ep">3편</span>삼재</summary>
+      <div class="in">
+        <p class="lead" id="sjMain"></p>
+        <div class="chips" id="sjYears"></div>
+        <p class="note" id="sjGroup"></p>
+      </div>
+    </details>
 
-    <section class="card">
-      <h2><span class="ep">3편</span>삼재</h2>
-      <div id="sjMain" style="font-weight:800; font-size:17px"></div>
-      <div class="chips" id="sjYears"></div>
-      <div class="hint" id="sjGroup"></div>
-    </section>
+    <details>
+      <summary><span class="ep">5~7편</span><span id="animalH">내 띠 12달 달력</span></summary>
+      <div class="in">
+        <p class="note" id="ipchun" style="margin-top:0"></p>
+        <div class="cal" id="cal12"></div>
+        <div class="legend"><span><i style="background:#fbd5d8"></i>조심</span><span><i style="background:#fde9d4"></i>주의</span><span><i style="background:#f3efe9"></i>보통</span><span><i style="background:#e6f4ea"></i>무난+</span><span><i style="background:#c9ebd4"></i>풀림</span></div>
+        <ul class="mlist" id="mlist"></ul>
+        <p class="note">날짜는 절기 기준(사주의 한 달)이에요.</p>
+      </div>
+    </details>
 
-    <section class="card">
-      <h2><span class="ep">5·6·7편</span><span id="animalH">내 띠 2027 달력</span></h2>
-      <div class="hint" id="ipchun"></div>
-      <table class="cal" id="cal12"></table>
-      <div class="hint" style="margin-top:8px">날짜는 절기 기준(사주의 한 달). 등급: 조심 -3 이하 · 주의 -1~-2 · 보통 0 · 무난+ +1 · 풀림 +2 이상.</div>
-    </section>
+    <details>
+      <summary>🔒 정식판에서 열려요</summary>
+      <div class="in">
+        <div class="lk"><div>💰 금전운<small>타고난 돈 그릇 · 돈이 새는 구멍 · 돈 들어오는 달</small></div><span class="pill">준비 중</span></div>
+        <div class="lk"><div>💕 연애운<small>끌리는 사람 · 매력 글자 · 인연 들어오는 달</small></div><span class="pill">준비 중</span></div>
+        <div class="lk"><div>💼 이직운<small>나에게 맞는 일 방식 · 움직이기 좋은 달</small></div><span class="pill">준비 중</span></div>
+        <div class="lk"><div>💍 결혼운<small>배우자 자리 · 인연이 들어오는 10년</small></div><span class="pill">준비 중</span></div>
+        <div class="lk"><div>👶 자녀운<small>자녀 자리 · 나와 자녀의 궁합</small></div><span class="pill">준비 중</span></div>
+        <a class="yt" id="yt" target="_blank" rel="noopener">▶ 유튜브 구독하고 정식판 소식 받기</a>
+      </div>
+    </details>
 
-    <section class="card locked">
-      <h2>🔒 정식판에서 열려요 (개발 중)</h2>
-      <div class="lk"><div>💰 금전운<small>타고난 돈 그릇 · 돈이 새는 구멍 · 2027 돈 들어오는 달</small></div><span class="pill">준비 중</span></div>
-      <div class="lk"><div>💕 연애운<small>끌리는 사람 · 매력 글자 · 2027 인연 들어오는 달</small></div><span class="pill">준비 중</span></div>
-      <div class="lk"><div>💼 이직운<small>나에게 맞는 일 방식 · 움직이기 좋은 달</small></div><span class="pill">준비 중</span></div>
-      <div class="lk"><div>💍 결혼운<small>배우자 자리 · 인연이 들어오는 10년</small></div><span class="pill">준비 중</span></div>
-      <div class="lk"><div>👶 자녀운<small>자녀 자리 · 나와 자녀의 궁합</small></div><span class="pill">준비 중</span></div>
-      <a class="yt" id="yt" target="_blank" rel="noopener">▶ 유튜브 구독하고 정식판 소식 받기</a>
-    </section>
-
-    <section class="card">
-      <h2>계산 메모</h2>
-      <ul class="notes" id="notes"></ul>
-    </section>
+    <details>
+      <summary>계산 메모</summary>
+      <div class="in"><ul id="notes" style="margin:0; padding-left:18px; font-size:14px; color:var(--sub)"></ul></div>
+    </details>
   </div>
 
   <footer>
-    <p>· 전통 명리 규칙으로 계산한 결과예요. AI가 지어낸 문장이 아니라, 같은 입력이면 늘 같은 답이 나와요.</p>
-    <p>· 사주 · 운세는 재미와 자기 이해용으로 봐 주세요. 큰 결정은 운세가 아니라 상황을 보고 하세요.</p>
-    <p>· 테스트판이라 일부 기능만 열려 있어요. 서울 기준 시간 보정(약 -32분) · 1987/88 서머타임을 반영해요.</p>
-    <p>· 만세력 계산: <a href="LICENSE-lunar-javascript.txt" style="color:var(--dim)">lunar-javascript</a> (MIT 라이선스)</p>
+    <p>· 전통 명리 규칙으로 계산해요. 같은 입력이면 늘 같은 답이 나와요.</p>
+    <p>· 재미와 자기 이해용으로 봐 주세요. 큰 결정은 상황을 보고 하세요.</p>
+    <p>· 서울 기준 시간 보정(약 -32분) · 1987/88 서머타임 반영 · 만세력 <a href="LICENSE-lunar-javascript.txt">lunar-javascript</a>(MIT)</p>
   </footer>
 </main>
 <script src="lunar.js"></script>
@@ -191,76 +205,96 @@
   var CHANNEL_URL = ""; // 유튜브 채널 주소를 넣으면 '구독' 버튼이 보여요
   var $ = function (id) { return document.getElementById(id); };
   function opts(el, list, sel) { el.innerHTML = list.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === sel ? " selected" : "") + ">" + o[1] + "</option>"; }).join(""); }
-  var ys = []; for (var y = 2015; y >= 1930; y--) ys.push([String(y), y + "년"]);
-  opts($("y"), ys, "1990");
+  var ys = []; for (var y = 2015; y >= 1930; y--) ys.push([String(y), y + "년"]); opts($("y"), ys, "1990");
   var ms = []; for (var m = 1; m <= 12; m++) ms.push([String(m), m + "월"]); opts($("m"), ms, "1");
   var ds = []; for (var d = 1; d <= 31; d++) ds.push([String(d), d + "일"]); opts($("d"), ds, "1");
-  var hs = [["", "시 모름"]]; for (var h = 0; h <= 23; h++) hs.push([String(h), (h < 12 ? "오전 " : "오후 ") + (h % 12 === 0 ? 12 : h % 12) + "시 (" + h + "시)"]); opts($("h"), hs, "");
+  var hs = [["", "시 모름"]]; for (var h = 0; h <= 23; h++) hs.push([String(h), (h < 12 ? "오전 " : "오후 ") + (h % 12 === 0 ? 12 : h % 12) + "시"]); opts($("h"), hs, "");
   var mis = []; for (var mi = 0; mi < 60; mi += 5) mis.push([String(mi), mi + "분"]); opts($("mi"), mis, "0");
-  opts($("city"), Object.keys(Saju.CITIES).map(function (c) { return [c, c === "해외_모름" ? "해외 · 모름 (서울로 계산)" : c]; }), "서울");
-  function seg(id) {
-    var box = $(id); box.addEventListener("click", function (e) {
-      if (e.target.tagName !== "BUTTON") return;
-      [].forEach.call(box.children, function (b) { b.classList.toggle("on", b === e.target); });
-      if (id === "cal") $("leapWrap").style.display = e.target.dataset.v === "lunar" ? "flex" : "none";
-    });
-  }
-  seg("cal"); seg("sex");
+  opts($("city"), Object.keys(Saju.CITIES).map(function (c) { return [c, c === "해외_모름" ? "해외 · 모름" : c + "에서 태어남"]; }), "서울");
+  $("cal").addEventListener("click", function (e) {
+    if (e.target.tagName !== "BUTTON") return;
+    [].forEach.call(this.children, function (b) { b.classList.toggle("on", b === e.target); });
+    $("leapWrap").style.display = e.target.dataset.v === "lunar" ? "flex" : "none";
+  });
+  function calVal() { return $("cal").querySelector(".on").dataset.v; }
   // 테스트용: 주소 끝에 #demo 를 붙이면 예시 값으로 바로 계산
-  if (location.hash === "#demo") setTimeout(function () { $("y").value = "1994"; $("m").value = "9"; $("d").value = "22"; $("h").value = "8"; $("mi").value = "30"; $("go").click(); }, 50);
-  function segVal(id) { return $(id).querySelector(".on").dataset.v; }
-  function tile(ch, me) { var e = Saju.EL[ch]; var ko = Saju.STEM_KO[ch] || Saju.BR_KO[ch]; return '<div class="tile t-' + e + (me ? " me" : "") + '"><b>' + ch + "</b><span>" + ko + " · " + e + "</span></div>"; }
+  if (location.hash === "#demo") setTimeout(function () { $("y").value = "1994"; $("m").value = "9"; $("d").value = "22"; $("h").value = "8"; $("mi").value = "30"; $("sex").value = "여"; $("go").click(); }, 50);
+
+  var REL = { 육합: ["짝이 맞는 사이 · 귀인 · 협업", 1], 삼합: ["같은 팀 · 힘을 보태 줌", 1], 천간합: ["태어난 해 앞 글자가 2027년과 손을 잡음", 1],
+    충: ["정면으로 부딪힘 · 이동 · 변동", 0], 천간충: ["앞 글자끼리 부딪힘", 0], 형: ["서로 깎아냄 · 서류 · 건강 체크", 0], 파: ["틈이 생김 · 약속 깨짐 주의", 0],
+    원진: ["괜히 서운한 사이 · 감정 소모", 0], 해: ["은근한 방해", 0], 본명년: ["내 띠의 해 · 몸과 마음이 예민", 0], 날삼재: ["삼재 마지막 해", 0], 삼재: ["삼재 기간", 0], 삼형완성: ["세 글자가 모여 깎아냄 완성", 0] };
+  var W = { 충: -3, 천간충: -2, 형: -2, 파: -1, 원진: -1, 해: -1, 본명년: -1, 날삼재: -1, 삼재: -1, 육합: 2, 천간합: 2, 삼합: 1, 삼형완성: -2 };
+  var RULE = { 나무: "나무가 불을 키우듯 → 내 재능이 타오름", 불: "불에 불이 더해지듯 → 사람 · 경쟁이 늘어남", 흙: "불이 흙을 만들듯 → 나를 돕는 힘", 쇠: "불이 쇠를 다듬듯 → 직장 · 규칙", 물: "물이 불을 다루듯 → 내가 쥐는 돈" };
+  var ELC = { 나무: ["#e1f3e7", "#1f7a40"], 불: ["#fde2e4", "#c1222f"], 흙: ["#fbf0cf", "#7a5a06"], 쇠: ["#f1efea", "#4a433c"], 물: ["#e3e6ee", "#262a35"] };
+  var sign = function (n) { return (n > 0 ? "+" : "") + n; };
+  var monthText = function (list) { return list.length ? list.map(function (m) { return m.label; }).join(" · ") : "없음"; };
+  function tile(ch, me) { var e = Saju.EL[ch], ko = Saju.STEM_KO[ch] || Saju.BR_KO[ch]; return '<div class="tile t-' + e + (me ? " me" : "") + '"><b>' + ch + "</b><span>" + ko + " · " + e + "</span></div>"; }
+
   $("go").addEventListener("click", function () {
     var r;
     try {
       var hv = $("h").value;
-      r = Saju.chart({ cal: segVal("cal"), leap: $("leap").checked, y: +$("y").value, m: +$("m").value, d: +$("d").value,
-        h: hv === "" ? null : +hv, mi: +$("mi").value, sex: segVal("sex"), lon: Saju.CITIES[$("city").value] });
+      r = Saju.chart({ cal: calVal(), leap: $("leap").checked, y: +$("y").value, m: +$("m").value, d: +$("d").value,
+        h: hv === "" ? null : +hv, mi: +$("mi").value, sex: $("sex").value, lon: Saju.CITIES[$("city").value] });
     } catch (err) { alert("날짜를 다시 확인해 주세요. (없는 날짜이거나, 그해 그 달에 윤달이 없어요)"); return; }
-    // 표: 시 · 일 · 월 · 년 순서 (만세력 앱과 같은 배치)
-    var order = r.cols.length === 4 ? [3, 2, 1, 0] : [-1, 2, 1, 0], top = "", bot = "", lab = "";
+    var yr = r.year, sj = r.samjae, mo = r.months;
+    var ties = Saju.table30().filter(function (x) { return x.score === yr.score; }).length;
+    var rank = (ties > 1 ? "공동 " : "") + (yr.better + 1) + "위";
+    var scoreCls = yr.score > 0 ? "green" : yr.score < 0 ? "red" : "";
+
+    // 한눈에 보기
+    $("sum").innerHTML = [
+      ["🔥 빨간 글자", '<span class="red">' + r.fire + "개</span><small>" + (r.fire === 0 ? "2027년은 처음 겪는 해" : r.fire >= 3 ? "불이 많아 과열 주의" : "변화가 또렷해지는 해") + "</small>"],
+      ["✨ 2027년", r.y2027.title + "<small>" + r.me + " 사람(태어난 날 글자 " + r.meChar + ")</small>"],
+      ["📊 생년 점수", '<span class="' + scoreCls + '">' + sign(yr.score) + "점</span> · 30개 생년 중 " + rank],
+      ["⚠️ 조심할 달", '<span class="red">' + monthText(mo.bad) + "</span>"],
+      ["🌿 풀리는 달", '<span class="green">' + monthText(mo.good) + "</span>"],
+      ["🔁 삼재", sj.in2027 ? '<span class="orange">2027년 ' + sj.in2027 + "</span>" : "2027년은 삼재 아님"],
+    ].map(function (x) { return '<li><span class="k">' + x[0] + '</span><span class="v">' + x[1] + "</span></li>"; }).join("");
+
+    // 여덟 글자: 시 · 일 · 월 · 년 (만세력 앱 배치)
+    var order = r.cols.length === 4 ? [3, 2, 1, 0] : [-1, 2, 1, 0], lab = "", top = "", bot = "";
     order.forEach(function (i) {
-      if (i < 0) { lab += '<div class="lab">태어난 시</div>'; top += '<div class="tile t-empty">?</div>'; bot += '<div class="tile t-empty">?</div>'; return; }
-      var c = r.cols[i]; lab += '<div class="lab' + (i === 2 ? " me" : "") + '">' + c[0] + "</div>"; top += tile(c[1], i === 2); bot += tile(c[2], false);
+      if (i < 0) { lab += '<div class="gl">태어난 시</div>'; top += '<div class="tile t-empty">?</div>'; bot += '<div class="tile t-empty">?</div>'; return; }
+      var c = r.cols[i]; lab += '<div class="gl' + (i === 2 ? " me" : "") + '">' + c[0] + "</div>"; top += tile(c[1], i === 2); bot += tile(c[2], false);
     });
     $("grid").innerHTML = lab + top + bot;
-    var COL = { 나무: "#3fae5a", 불: "#e5323f", 흙: "#e6b93f", 쇠: "#eeeae4", 물: "#6b7aa8" };
-    $("bars").innerHTML = Object.keys(r.count).map(function (k) { return '<div><span class="n">' + k + '</span><span class="bar"><i style="width:' + (r.count[k] / 8 * 100) + "%;background:" + COL[k] + '"></i></span><span class="c">' + r.count[k] + "</span></div>"; }).join("");
-    $("fire").textContent = "🔥 " + r.fire + "개";
+    $("els").innerHTML = Object.keys(r.count).map(function (k) { return '<span style="background:' + ELC[k][0] + ";color:" + ELC[k][1] + '">' + k + " " + r.count[k] + "</span>"; }).join("");
+
+    // 8편
+    $("fireLead").innerHTML = '빨간 글자 <span class="red">' + r.fire + "개</span>";
     $("fireText").textContent = r.fireText;
-    $("meLine").textContent = "태어난 날 글자 " + r.meChar + "(" + Saju.STEM_KO[r.meChar] + ") = " + r.me + " 사람. 2027년의 불이 나에게 들어오면…";
-    $("y27t").textContent = r.y2027.title; $("y27b").textContent = r.y2027.body; $("y27e").textContent = r.y2027.extra;
-    $("animalH").textContent = r.animal + "띠 2027 달력";
-    // 8편 분포
-    var DIST = [[0, 29.1], [1, 42.0], [2, 22.3], [3, 6.5]], f6 = Math.min(r.fire6, 3);
-    $("dist").innerHTML = DIST.map(function (x) { return '<div class="' + (x[0] === f6 ? "me" : "") + '"><span class="n">' + (x[0] === 3 ? "3개 이상" : x[0] + "개") + (x[0] === f6 ? " ← 나" : "") + '</span><span class="bar"><i style="width:' + (x[1] / 45 * 100) + '%"></i></span><span class="p">' + x[1] + "%</span></div>"; }).join("")
-      + (r.hasTime ? '<div class="hint">시까지 넣은 여덟 글자로는 ' + r.fire + '개, 표는 시를 뺀 여섯 글자 기준(' + r.fire6 + '개)이에요.</div>' : "");
-    var RULE = { 나무: "나무가 불을 키우듯 → 내 재능이 타오름", 불: "불에 불이 더해지듯 → 사람 · 경쟁이 늘어남", 흙: "불이 흙을 만들듯 → 나를 돕는 힘", 쇠: "불이 쇠를 다듬듯 → 직장 · 규칙", 물: "물이 불을 다루듯 → 내가 쥐는 돈" };
-    $("rule").textContent = "옛 규칙: " + RULE[r.me];
-    // 4편 생년 점수
-    var REL = { 육합: ["짝이 맞는 사이 · 귀인 · 협업", 1], 삼합: ["같은 팀 · 힘을 보태 줌", 1], 천간합: ["태어난 해 앞 글자가 2027년과 손을 잡음", 1],
-      충: ["정면으로 부딪힘 · 이동 · 변동", 0], 천간충: ["앞 글자끼리 부딪힘", 0], 형: ["서로 깎아냄 · 서류 · 건강 체크", 0], 파: ["틈이 생김 · 약속 깨짐 주의", 0],
-      원진: ["괜히 서운한 사이 · 감정 소모", 0], 해: ["은근한 방해", 0], 본명년: ["내 띠의 해 · 몸과 마음이 예민", 0], 날삼재: ["삼재 마지막 해", 0], 삼재: ["삼재 기간", 0], 삼형완성: ["세 글자가 모여 깎아냄 완성", 0] };
-    var W = { 충: -3, 천간충: -2, 형: -2, 파: -1, 원진: -1, 해: -1, 본명년: -1, 날삼재: -1, 삼재: -1, 육합: 2, 천간합: 2, 삼합: 1, 삼형완성: -2 };
-    var yr = r.year;
-    $("yearLine").textContent = "태어난 해 글자 " + yr.gz + "(" + Saju.STEM_KO[yr.gz[0]] + Saju.BR_KO[yr.gz[1]] + ") · " + r.animal + "띠 × 2027 丁未";
-    $("yScore").innerHTML = '<span style="color:' + (yr.score > 0 ? "var(--green)" : yr.score < 0 ? "var(--red)" : "var(--text)") + '">' + (yr.score > 0 ? "+" : "") + yr.score + "점</span>";
-    $("yRel").innerHTML = yr.rel.length ? yr.rel.map(function (k) { return '<span class="chip ' + (REL[k][1] ? "good" : "bad") + '">' + k + " " + (W[k] > 0 ? "+" : "") + W[k] + " · " + REL[k][0] + "</span>"; }).join("") : '<span class="chip">특별히 합도 충도 없음 · 무난</span>';
-    var ties = Saju.table30().filter(function (x) { return x.score === yr.score; }).length;
-    var by = +$("y").value;
-    $("yRank").textContent = "80 · 90 · 00년대생 30개 생년 중 " + (ties > 1 ? "공동 " : "") + (yr.better + 1) + "위" + (by < 1980 || by > 2009 ? " (같은 점수로 치면)" : "");
-    // 3편 삼재
-    var sj = r.samjae;
-    $("sjMain").innerHTML = sj.in2027 ? "2027년은 <span style='color:var(--red)'>" + sj.in2027 + "</span> · " + (sj.in2027 === "날삼재" ? "삼재가 끝나는 마지막 해예요" : "삼재 기간이에요") : "2027년은 <span style='color:var(--green)'>삼재가 아니에요</span>";
-    $("sjYears").innerHTML = sj.years.filter(function (x) { return x.year >= 2025; }).slice(0, 6).map(function (x) { return '<span class="chip' + (x.year === 2027 ? " bad" : "") + '">' + x.year + " " + x.kind + "</span>"; }).join("");
-    $("sjGroup").textContent = sj.group.join(" · ") + "띠는 같은 팀이라 삼재도 같이 맞아요. 삼재는 12년마다 3년씩 와요.";
-    // 5 · 6 · 7편 12달 달력
-    var animalOfCal = Saju.ANIMAL["子丑寅卯辰巳午未申酉戌亥"[((+$("y").value - 4) % 12 + 12) % 12]];
-    $("ipchun").textContent = (segVal("cal") === "solar" && animalOfCal !== r.animal) ? "입춘(2월 4일 무렵) 전에 태어나서 " + animalOfCal + "띠가 아니라 " + r.animal + "띠로 계산했어요. (7편 1 · 2월생 안내)" : "";
-    $("cal12").innerHTML = r.months.all.map(function (m) {
-      var why = m.rel.map(function (k) { return k + "(" + (REL[k] ? REL[k][0] : "") + ")"; }).join(" · ");
-      return '<tr><td class="m">' + m.label + "<small>" + m.range + '</small></td><td><span class="g g-' + m.grade + '">' + m.grade + " " + (m.score > 0 ? "+" : "") + m.score + "</span>" + (why ? '<div class="why">' + why + "</div>" : "") + "</td></tr>";
+    var f6 = Math.min(r.fire6, 3);
+    $("dist").innerHTML = [[0, 29.1], [1, 42.0], [2, 22.3], [3, 6.5]].map(function (x) {
+      return '<div class="' + (x[0] === f6 ? "me" : "") + '"><span class="n">' + (x[0] === 3 ? "3개 이상" : x[0] + "개") + (x[0] === f6 ? " ← 나" : "") + '</span><span class="bar"><i style="width:' + (x[1] / 45 * 100) + '%"></i></span><span class="pc">' + x[1] + "%</span></div>";
     }).join("");
+    $("meLine").textContent = "태어난 날 글자 " + r.meChar + "(" + Saju.STEM_KO[r.meChar] + ") = " + r.me + " 사람. 2027년의 불이 들어오면";
+    $("y27t").textContent = r.y2027.title;
+    $("y27b").textContent = r.y2027.body;
+    $("y27e").textContent = r.y2027.extra;
+    $("rule").textContent = "옛 규칙: " + RULE[r.me];
+
+    // 4편
+    $("yearLine").textContent = "태어난 해 글자 " + yr.gz + "(" + Saju.STEM_KO[yr.gz[0]] + Saju.BR_KO[yr.gz[1]] + ") · " + r.animal + "띠";
+    $("yScore").innerHTML = '<span class="' + scoreCls + '">' + sign(yr.score) + "점</span> · 30개 생년 중 " + rank;
+    $("yRel").innerHTML = yr.rel.length ? yr.rel.map(function (k) { return '<span class="chip ' + (REL[k][1] ? "good" : "bad") + '">' + k + " " + sign(W[k]) + " · " + REL[k][0] + "</span>"; }).join("") : '<span class="chip">합도 충도 없음 · 무난</span>';
+
+    // 3편
+    $("sjMain").innerHTML = sj.in2027 ? '2027년은 <span class="orange">' + sj.in2027 + "</span>" + (sj.in2027 === "날삼재" ? " · 삼재가 끝나는 해" : "") : '2027년은 <span class="green">삼재가 아니에요</span>';
+    $("sjYears").innerHTML = sj.years.filter(function (x) { return x.year >= 2025; }).slice(0, 6).map(function (x) { return '<span class="chip' + (x.year === 2027 ? " bad" : "") + '">' + x.year + " " + x.kind + "</span>"; }).join("");
+    $("sjGroup").textContent = sj.group.join(" · ") + "띠는 같은 팀이라 삼재를 같이 맞아요. 삼재는 12년마다 3년씩 와요.";
+
+    // 5 · 6 · 7편
+    $("animalH").textContent = r.animal + "띠 12달 달력";
+    var calAnimal = Saju.ANIMAL["子丑寅卯辰巳午未申酉戌亥"[((+$("y").value - 4) % 12 + 12) % 12]];
+    $("ipchun").textContent = calVal() === "solar" && calAnimal !== r.animal ? "입춘(2월 4일 무렵) 전에 태어나서 " + calAnimal + "띠가 아니라 " + r.animal + "띠로 봤어요." : "";
+    $("cal12").innerHTML = mo.all.map(function (m) {
+      return '<div class="c-' + m.grade.replace("+", "") + '">' + m.label.replace("2028년 ", "28년 ") + "<small>" + m.grade + " " + sign(m.score) + "</small></div>";
+    }).join("");
+    var why = function (m) { return m.rel.map(function (k) { return REL[k] ? REL[k][0] : k; }).join(" · "); };
+    $("mlist").innerHTML = mo.bad.map(function (m) { return '<li><b class="red">조심 ' + m.label + "</b>" + m.range + "<br><span>" + why(m) + "</span></li>"; }).join("")
+      + mo.good.map(function (m) { return '<li><b class="green">풀림 ' + m.label + "</b>" + m.range + "<br><span>" + why(m) + "</span></li>"; }).join("");
+
     $("notes").innerHTML = r.notes.map(function (n) { return "<li>" + n + "</li>"; }).join("");
     if (CHANNEL_URL) { $("yt").href = CHANNEL_URL; $("yt").style.display = "block"; }
     $("out").style.display = "block";
