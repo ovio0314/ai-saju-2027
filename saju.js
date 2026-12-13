@@ -1,0 +1,90 @@
+/* AI 역술가 사주 계산기 — 계산 엔진 (unse2027/tools/saju8.py와 같은 규칙)
+ * 모든 계산은 이 기기(브라우저) 안에서만 합니다. 입력값은 저장 · 전송하지 않습니다.
+ * 한국 만세력 보정: 출생지 경도 보정(표준 자오선 135°, 1954-03-21~1961-08-09는 127.5°) · 1987/88 서머타임 · 23시대 학파 차이 안내
+ */
+(function (root) {
+  var L = root.Solar ? root : (typeof require !== "undefined" ? require("./lunar.js") : null);
+  var Solar = L.Solar, Lunar = L.Lunar;
+
+  var STEMS = "甲乙丙丁戊己庚辛壬癸", BR = "子丑寅卯辰巳午未申酉戌亥";
+  var STEM_KO = { 甲: "갑", 乙: "을", 丙: "병", 丁: "정", 戊: "무", 己: "기", 庚: "경", 辛: "신", 壬: "임", 癸: "계" };
+  var BR_KO = { 子: "자", 丑: "축", 寅: "인", 卯: "묘", 辰: "진", 巳: "사", 午: "오", 未: "미", 申: "신", 酉: "유", 戌: "술", 亥: "해" };
+  // 쉬운 말 오행: 나무 · 불 · 흙 · 쇠 · 물
+  var EL = { 甲: "나무", 乙: "나무", 丙: "불", 丁: "불", 戊: "흙", 己: "흙", 庚: "쇠", 辛: "쇠", 壬: "물", 癸: "물",
+    寅: "나무", 卯: "나무", 巳: "불", 午: "불", 辰: "흙", 戌: "흙", 丑: "흙", 未: "흙", 申: "쇠", 酉: "쇠", 亥: "물", 子: "물" };
+  var ANIMAL = { 子: "쥐", 丑: "소", 寅: "호랑이", 卯: "토끼", 辰: "용", 巳: "뱀", 午: "말", 未: "양", 申: "원숭이", 酉: "닭", 戌: "개", 亥: "돼지" };
+  var DST = [[Date.UTC(1987, 4, 10, 2), Date.UTC(1987, 9, 11, 3)], [Date.UTC(1988, 4, 8, 2), Date.UTC(1988, 9, 9, 3)]];
+  var CITIES = { 서울: 126.98, 인천: 126.71, 수원: 127.03, 춘천: 127.73, 강릉: 128.9, 대전: 127.38, 청주: 127.49, 전주: 127.15,
+    광주: 126.85, 대구: 128.6, 포항: 129.37, 부산: 129.08, 울산: 129.31, 창원: 128.68, 제주: 126.53, 해외_모름: 126.98 };
+
+  // 2027 정미년: 해의 글자 丁(불)이 태어난 날 글자(나)에게 무엇인지 → 쉬운 말 풀이
+  var Y2027 = {
+    나무: { title: "재능이 드러나는 해", body: "나무가 불을 키우듯, 내 안의 재능 · 말 · 손재주가 밖으로 나와요. 일 · 표현 · 부업에서 반응이 오는 해예요." },
+    불: { title: "사람이 몰리는 해", body: "같은 불이 하나 더 들어와요. 동료 · 친구 · 경쟁자가 늘어요. 함께하면 힘이 되지만 돈 나갈 일도 같이 늘어요." },
+    흙: { title: "배우고 도움받는 해", body: "불이 흙을 만들듯, 나를 받쳐 주는 힘이 들어와요. 공부 · 자격증 · 도와주는 사람이 생기는 해예요." },
+    쇠: { title: "직장 · 자리가 움직이는 해", body: "불이 쇠를 다듬듯, 일과 자리에서 시험과 기회가 같이 와요. 승진 · 책임이 커지는 해예요.", f: "여자는 연애운도 함께 들어와요." },
+    물: { title: "돈이 들어오는 해", body: "물이 불을 다루듯, 내가 쥐고 굴릴 수 있는 돈과 기회가 들어와요.", m: "남자는 연애운도 함께 들어와요." },
+  };
+  var FIRE = [
+    "사주에 불이 하나도 없어요. 2027년은 평생 없던 기운이 1년 내내 들어오는, 처음 겪는 해예요.",
+    "사주에 불이 조금 있어요. 2027년엔 그 불이 커져서 평소보다 변화를 또렷하게 느낄 거예요.",
+    "사주에 불이 적당히 있어요. 익숙한 기운이 더해지는 해라 하던 일을 키우기 좋아요.",
+    "사주에 불이 많아요. 2027년엔 불이 더 들어와 과열되기 쉬워요. 쉬어 가는 날을 꼭 챙기세요.",
+  ];
+
+  function shiftMin(t, min) { return t + min * 60000; }
+  function parts(t) { var d = new Date(t); return [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes()]; }
+
+  // input: {cal:"solar"|"lunar", leap:bool, y,m,d, h (null=모름), mi, sex:"남"|"여"|"", lon}
+  function chart(inp) {
+    var y = inp.y, m = inp.m, d = inp.d, notes = [];
+    if (inp.cal === "lunar") {
+      var s0 = Lunar.fromYmd(y, inp.leap ? -m : m, d).getSolar();
+      y = s0.getYear(); m = s0.getMonth(); d = s0.getDay();
+      notes.push("음력 " + inp.y + "." + inp.m + "." + inp.d + (inp.leap ? "(윤달)" : "") + " = 양력 " + y + "." + m + "." + d);
+    }
+    var hasTime = inp.h !== null && inp.h !== undefined;
+    var t = Date.UTC(y, m - 1, d, hasTime ? inp.h : 12, hasTime ? inp.mi || 0 : 0);
+    if (hasTime) {
+      for (var i = 0; i < DST.length; i++) if (t >= DST[i][0] && t < DST[i][1]) { t = shiftMin(t, -60); notes.push("서머타임 기간이라 1시간 뺐어요"); }
+      if (y >= 1948 && y <= 1960) notes.push("1948~1960년생은 서머타임 여부를 한 번 더 확인하세요");
+      var std = (t >= Date.UTC(1954, 2, 21) && t < Date.UTC(1961, 7, 10)) ? 127.5 : 135.0;
+      var lon = inp.lon || 126.98, adj = Math.round((lon - std) * 4);
+      t = shiftMin(t, adj);
+      notes.push("태어난 곳 기준 시간 보정 " + (adj > 0 ? "+" : "") + adj + "분");
+    } else notes.push("태어난 시를 몰라서 여섯 글자로 봤어요");
+    var p = parts(t);
+    var lu = Solar.fromYmdHms(p[0], p[1], p[2], p[3], p[4], 0).getLunar();
+    var ec = lu.getEightChar(); ec.setSect(2);
+    if (hasTime && p[3] === 23) {
+      var ec1 = lu.getEightChar(); ec1.setSect(1);
+      if (ec1.getDay() !== ec.getDay()) notes.push("밤 11시대 출생: 보는 방법에 따라 태어난 날 글자가 " + ec.getDayGan() + " 또는 " + ec1.getDayGan() + "(다음 날)일 수 있어요");
+    }
+    var cols = [["태어난 해", ec.getYearGan(), ec.getYearZhi()], ["태어난 달", ec.getMonthGan(), ec.getMonthZhi()], ["태어난 날", ec.getDayGan(), ec.getDayZhi()]];
+    if (hasTime) cols.push(["태어난 시", ec.getTimeGan(), ec.getTimeZhi()]);
+    var count = { 나무: 0, 불: 0, 흙: 0, 쇠: 0, 물: 0 };
+    cols.forEach(function (c) { count[EL[c[1]]]++; count[EL[c[2]]]++; });
+    var me = EL[ec.getDayGan()];
+    var fire = count["불"];
+    var animal = ANIMAL[ec.getYearZhi()];
+    var y27 = Y2027[me];
+    var extra = inp.sex === "여" ? y27.f : inp.sex === "남" ? y27.m : (y27.f || y27.m);
+    return {
+      notes: notes, cols: cols, count: count, me: me, meChar: ec.getDayGan(), fire: fire,
+      fireText: FIRE[Math.min(fire, 3)],
+      y2027: { title: y27.title, body: y27.body, extra: extra || "" },
+      animal: animal, months: animalMonths(animal),
+      corrected: hasTime ? p : null,
+    };
+  }
+
+  function animalMonths(a) {
+    var sc = (root.BY2027 || {})[a] || [], M = root.MONTHS2027 || [];
+    var bad = [], good = [];
+    sc.forEach(function (s, i) { if (s <= -3) bad.push(M[i]); if (s >= 2) good.push(M[i]); });
+    return { bad: bad, good: good };
+  }
+
+  var api = { chart: chart, EL: EL, STEM_KO: STEM_KO, BR_KO: BR_KO, CITIES: CITIES, ANIMAL: ANIMAL };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Saju = api;
+})(typeof window !== "undefined" ? window : globalThis);
