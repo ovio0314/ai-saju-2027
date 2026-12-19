@@ -144,7 +144,7 @@
     <div class="lab">태어난 곳 — 시·도 고르고 시·군·구 고르기</div>
     <div class="row"><select id="prov" aria-label="시 · 도"></select><select id="city" aria-label="시 · 군 · 구"></select></div>
     <button class="go" id="go" type="button">내 사주 보기</button>
-    <div class="tags"><span class="tag">3편 삼재</span><span class="tag">4편 생년 점수</span><span class="tag">5~9편 띠 달력</span><span class="tag">8편 빨간 글자</span></div>
+    <div class="tags"><span class="tag">3편 삼재</span><span class="tag">4편 생년 점수</span><span class="tag">5~15편 띠 달력</span><span class="tag">8편 빨간 글자</span></div>
   </section>
 
   <div id="out">
@@ -204,10 +204,15 @@
     </details>
 
     <details>
-      <summary><span class="ep">5~9편</span><span id="animalH">내 띠 12달 달력</span></summary>
+      <summary><span class="ep">5~15편</span><span id="animalH">내 띠 12달 달력</span></summary>
       <div class="in">
         <p id="zline" style="margin:0 0 10px; padding:12px 14px; border-radius:14px; background:#faf5ec; border:1px solid #eadfcb; font-size:15px; line-height:1.6"></p>
         <p class="note" id="ipchun" style="margin-top:0"></p>
+        <div id="zarea" style="display:none; margin:0 0 12px">
+          <p style="margin:0 0 4px; font-size:15px; font-weight:900"><span class="ep">9~15편</span>돈 · 직장 · 연애 · 건강, 달이 다 달라요</p>
+          <ul class="mlist" id="zareaList" style="margin-top:0"></ul>
+          <p class="note" id="zgen"></p>
+        </div>
         <div class="cal" id="cal12"></div>
         <div class="legend"><span><i style="background:#fbd5d8"></i>조심</span><span><i style="background:#fde9d4"></i>주의</span><span><i style="background:#f3efe9"></i>보통</span><span><i style="background:#e6f4ea"></i>무난+</span><span><i style="background:#c9ebd4"></i>풀림</span></div>
         <ul class="mlist" id="mlist"></ul>
@@ -427,6 +432,18 @@
       + (zb.score > 0 ? '가장 좋은 달은 <b class="green">' + zr(zb) + "</b>. 이사 · 이직 · 큰 계약 같은 큰일은 이 무렵에. " : "크게 풀리는 달은 없고 고른 해예요. ")
       + (zw.score < 0 ? '가장 조심할 달은 <b class="red">' + zr(zw) + "</b>. 이 달엔 벌이지 말고 지키기." : "크게 조심할 달도 없어요.")
       + (r.animal === "양" ? "<br>2027년은 양의 해 — 내 띠의 해는 주목받는 만큼 예민한 해예요." : "");
+    // 9~15편 분야별 달(55초판 영상과 같은 달 · 같은 문장) + 태어난 해 글자로 본 한마디
+    var za = ZAREA[r.animal];
+    $("zarea").style.display = za ? "block" : "none";
+    if (za) {
+      var zk = function (sc) { return sc >= 2 ? "가장 좋은 달" : sc > 0 ? "기회" : sc === -1 ? "약한 주의" : "조심"; };
+      var zhelp = mo.all.filter(function (m) { return m.score > 0 && m.rel.indexOf("삼합") >= 0; });
+      $("zareaList").innerHTML = za.map(function (a) {
+        var m = mo.all[a[1]];
+        return "<li><b>" + a[0] + '</b><b class="' + (m.score > 0 ? "green" : "red") + '">' + m.label.replace("2028년 ", "내년 ") + " · " + zk(m.score) + "</b>" + m.range + "<br><span>" + a[2] + "</span></li>";
+      }).join("") + (zhelp.length ? '<li><b>🤝 도움받는 달</b><b class="green">' + zhelp.map(function (m) { return m.label.replace("2028년 ", "내년 "); }).join(" · ") + "</b><br><span>도와주는 사람이 생기는 달. 혼자 하던 일은 이때 같이 하기</span></li>" : "");
+      $("zgen").innerHTML = "<b>내가 태어난 해로 보면</b> · " + YSTEM[yr.gz[0]] + ' <span style="white-space:nowrap">(태어난 해 글자 ' + yr.gz[0] + " 기준)</span>";
+    }
     $("cal12").innerHTML = mo.all.map(function (m) {
       return '<div class="c-' + m.grade.replace("+", "") + '">' + m.label.replace("2028년 ", "28년 ") + "<small>" + m.grade + " " + sign(m.score) + "</small></div>";
     }).join("");
